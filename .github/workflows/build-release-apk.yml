@@ -1,0 +1,151 @@
+name: Build & Release Signed ARM64 APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle Cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Setup Android SDK & Install API 36
+        uses: android-actions/setup-android@v3
+
+      - name: Accept SDK Licenses & Verify API 36 + Build-Tools 35.0.0
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-36" "build-tools;35.0.0"
+
+      - name: Run :sim-core JVM Unit, 30-Race Evolution & 10-Season Regression Tests
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :sim-core:test --no-daemon --console=plain
+
+      - name: Build R8-Minified ARM64 Release APK
+        run: |
+          ./gradlew :app:assembleRelease --no-daemon --console=plain
+          ls -lh app/build/outputs/apk/release/
+
+      - name: Compute Release Tag Metadata
+        id: meta
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            RELEASE_TAG="${{ github.ref_name }}"
+          else
+            RELEASE_TAG="manual-run-${{ github.run_number }}"
+          fi
+          echo "tag=${RELEASE_TAG}" >> "$GITHUB_OUTPUT"
+          echo "apk_name=ApexAI-F1-${RELEASE_TAG}-arm64.apk" >> "$GITHUB_OUTPUT"
+          echo "Computed RELEASE_TAG=${RELEASE_TAG}"
+
+      - name: Align & Sign Release APK (v2/v3) and Verify Signature
+        id: sign
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          SIGNING_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          UNSIGNED_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
+          ALIGNED_APK="/tmp/aligned.apk"
+          FINAL_APK="${{ steps.meta.outputs.apk_name }}"
+          KEYSTORE="/tmp/release.jks"
+
+          if [ -n "$SIGNING_KEYSTORE_BASE64" ] && [ -n "$SIGNING_KEYSTORE_PASSWORD" ] && [ -n "$SIGNING_KEY_ALIAS" ] && [ -n "$SIGNING_KEY_PASSWORD" ]; then
+            echo "Using permanent signing keystore from GitHub Secrets."
+            echo "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+            KS_PASS="$SIGNING_KEYSTORE_PASSWORD"
+            KEY_ALIAS="$SIGNING_KEY_ALIAS"
+            KEY_PASS="$SIGNING_KEY_PASSWORD"
+            echo "mode=permanent" >> "$GITHUB_OUTPUT"
+            echo "label=Formal Production Keystore (GitHub Secrets)" >> "$GITHUB_OUTPUT"
+          else
+            echo "Signing Secrets not configured; generating ephemeral release keystore."
+            KS_PASS="apex-ephemeral-$(date +%s)"
+            KEY_ALIAS="apex-ephemeral"
+            KEY_PASS="$KS_PASS"
+            keytool -genkeypair -v \
+              -keystore "$KEYSTORE" \
+              -alias "$KEY_ALIAS" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 365 \
+              -storepass "$KS_PASS" \
+              -keypass "$KEY_PASS" \
+              -dname "CN=Apex AI Formula Manager, OU=Mobile, O=ApexAI, C=TW"
+            echo "mode=ephemeral" >> "$GITHUB_OUTPUT"
+            echo "label=Ephemeral Auto-Generated Keystore (Temporary Signing)" >> "$GITHUB_OUTPUT"
+          fi
+
+          "$BUILD_TOOLS/zipalign" -p -f 4 "$UNSIGNED_APK" "$ALIGNED_APK"
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$KEYSTORE" \
+            --ks-pass "pass:$KS_PASS" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --key-pass "pass:$KEY_PASS" \
+            --v1-signing-enabled false \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out "$FINAL_APK" \
+            "$ALIGNED_APK"
+
+          "$BUILD_TOOLS/apksigner" verify --verbose "$FINAL_APK"
+          rm -f "$KEYSTORE" "$ALIGNED_APK"
+          ls -lh "$FINAL_APK"
+
+      - name: Prepare Release Notes
+        run: |
+          cat << 'EOF' > /tmp/release_notes.md
+          ## Apex AI Formula Manager — `${{ steps.meta.outputs.tag }}`
+
+          2D top-down tactical evolutionary AI Formula Racing Manager built specifically for **POCO X8 Pro Max** (Android 16 / API 36 / 120Hz `2772×1280` `arm64-v8a`).
+
+          ### Key Highlights
+          - **`:sim-core` Deterministic 60Hz Physics**: Zero-allocation Frenet `(s, d)` simulation with closed centripetal Catmull-Rom 2048-point LUT across **20 unique validated circuits**.
+          - **Dynamic Weather & Tyres**: `trackWetness`, car-cleared `racingLineDryness`, non-linear tyre wear cliff, operating temp windows, wet/dry mismatch penalties, and mandatory 2-dry-compound rule with wet-race exemption.
+          - **Self-Evolving 8D AI Drivers**: Momentum-assisted Evolution Strategies coupling each driver's DNA, personality, and Training Focus directly to braking, apex-cut, exit throttle, lift-and-coast, racecraft, pit window, and wet caution.
+          - **Full Formula-Class Career**: Q1/Q2/Q3 qualifying, SC/VSC/DRS/Blue Flags, teammate orders & rivalry clashes, R&D with Cost Cap / ATR / wind tunnel correlation errors / component wear, regulation resets every 3–4 seasons, aging/retirement Hall of Fame, and atomic JSON saves.
+          - **Android 16 / 120Hz Optimization**: Edge-to-edge + `LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS`, Draw-Phase 120fps interpolation (zero outer Compose recomposition), 5–10Hz throttled telemetry HUD, `PowerManager` thermal scaling, R8 minification, and SAF JSON Save & Naming Pack export/import.
+          - **Naming Pack (Option B)**: Ships with realistic original names by default plus a 1-tap bundled `real_style_override.json` editable template in Settings.
+
+          ### Signing Status
+          - **Mode**: `${{ steps.sign.outputs.label }}`
+          - **Signature Scheme**: APK Signature Scheme **v2 + v3**, `zipalign -p -f 4` verified.
+
+          > **⚠️ Save Backup Reminder (Temporary Signing)**
+          > If this build uses an ephemeral keystore, installing a future ephemeral-signed APK requires uninstalling the previous build first (signature mismatch). **Always export your save JSON via Settings → EXPORT SAVE JSON before upgrading**, or configure the 4 permanent signing Secrets below (`SIGNING_KEYSTORE_BASE64`, `SIGNING_KEYSTORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD`) in GitHub repository settings for seamless in-place upgrades.
+
+          ### Installation on POCO X8 Pro Max
+          1. Download `${{ steps.meta.outputs.apk_name }}`.
+          2. Open the APK on your device and allow installation from this source if prompted.
+          3. Launch in landscape orientation — 120Hz full-screen cutout mode activates automatically.
+          EOF
+
+      - name: Publish GitHub Release with APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          make_latest: ${{ github.ref_type == 'tag' }}
+          name: Apex AI Formula Manager ${{ steps.meta.outputs.tag }}
+          body_path: /tmp/release_notes.md
+          files: ${{ steps.meta.outputs.apk_name }}
