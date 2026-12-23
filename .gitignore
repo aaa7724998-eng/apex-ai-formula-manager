@@ -1,0 +1,21 @@
+# Signing & local secrets
+*.jks
+*.keystore
+*.p12
+local.properties
+
+# Gradle & build outputs
+.gradle/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+captures/
+*.apk
+*.aab
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store

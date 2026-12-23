@@ -1,0 +1,2023 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "id": "al_sakhir_gp",
+      "name": "Qantara International",
+      "country": "Bahrain",
+      "style": "MIXED_GRAND_PRIX",
+      "widthMeters": 14.0,
+      "asphaltRoughness": 1.28,
+      "gripMultiplier": 0.98,
+      "downforceImportance": 0.52,
+      "pitEntryFrac": 0.9,
+      "pitExitFrac": 0.05,
+      "pitLossSeconds": 21.2,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.94,
+          "startFrac": 0.99,
+          "endFrac": 0.14
+        },
+        {
+          "detectionFrac": 0.2,
+          "startFrac": 0.25,
+          "endFrac": 0.37
+        },
+        {
+          "detectionFrac": 0.64,
+          "startFrac": 0.69,
+          "endFrac": 0.8
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.332,
+          "endFrac": 0.352,
+          "severity": 0.45
+        },
+        {
+          "startFrac": 0.426,
+          "endFrac": 0.445,
+          "severity": 0.45
+        },
+        {
+          "startFrac": 0.465,
+          "endFrac": 0.488,
+          "severity": 0.49
+        },
+        {
+          "startFrac": 0.52,
+          "endFrac": 0.543,
+          "severity": 0.54
+        },
+        {
+          "startFrac": 0.77,
+          "endFrac": 0.793,
+          "severity": 0.74
+        },
+        {
+          "startFrac": 0.824,
+          "endFrac": 0.852,
+          "severity": 0.98
+        }
+      ],
+      "baseTrackTempC": 36.0,
+      "rainProbability": 0.06,
+      "controlPoints": [
+        {
+          "x": -887.45,
+          "y": -344.87
+        },
+        {
+          "x": -170.13,
+          "y": -358.66
+        },
+        {
+          "x": 767.9,
+          "y": -358.66
+        },
+        {
+          "x": 878.26,
+          "y": -206.92
+        },
+        {
+          "x": 685.13,
+          "y": -68.97
+        },
+        {
+          "x": 423.04,
+          "y": -151.74
+        },
+        {
+          "x": 326.47,
+          "y": 13.79
+        },
+        {
+          "x": 560.98,
+          "y": 206.92
+        },
+        {
+          "x": 395.45,
+          "y": 400.04
+        },
+        {
+          "x": 22.99,
+          "y": 317.28
+        },
+        {
+          "x": -280.49,
+          "y": 427.63
+        },
+        {
+          "x": -597.77,
+          "y": 275.89
+        },
+        {
+          "x": -390.85,
+          "y": 68.97
+        },
+        {
+          "x": -749.51,
+          "y": -27.59
+        },
+        {
+          "x": -984.02,
+          "y": -193.12
+        }
+      ]
+    },
+    {
+      "id": "brianza_temple",
+      "name": "Autodromo di Valenza",
+      "country": "Italy",
+      "style": "POWER_LOW_DRAG",
+      "widthMeters": 13.6,
+      "asphaltRoughness": 0.88,
+      "gripMultiplier": 1.02,
+      "downforceImportance": 0.18,
+      "pitEntryFrac": 0.92,
+      "pitExitFrac": 0.04,
+      "pitLossSeconds": 22.4,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.93,
+          "startFrac": 0.98,
+          "endFrac": 0.16
+        },
+        {
+          "detectionFrac": 0.5,
+          "startFrac": 0.56,
+          "endFrac": 0.72
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.438,
+          "endFrac": 0.461,
+          "severity": 0.56
+        }
+      ],
+      "baseTrackTempC": 31.0,
+      "rainProbability": 0.2,
+      "controlPoints": [
+        {
+          "x": -1240.0,
+          "y": -249.15
+        },
+        {
+          "x": -338.66,
+          "y": -255.32
+        },
+        {
+          "x": 612.06,
+          "y": -255.32
+        },
+        {
+          "x": 1192.38,
+          "y": -236.8
+        },
+        {
+          "x": 1241.77,
+          "y": -76.29
+        },
+        {
+          "x": 1019.52,
+          "y": -2.2
+        },
+        {
+          "x": 908.39,
+          "y": 145.96
+        },
+        {
+          "x": 537.98,
+          "y": 121.27
+        },
+        {
+          "x": 402.16,
+          "y": 244.74
+        },
+        {
+          "x": -252.23,
+          "y": 238.56
+        },
+        {
+          "x": -474.48,
+          "y": 145.96
+        },
+        {
+          "x": -918.98,
+          "y": 170.65
+        },
+        {
+          "x": -1289.39,
+          "y": 84.22
+        },
+        {
+          "x": -1400.51,
+          "y": -76.29
+        }
+      ]
+    },
+    {
+      "id": "azure_principality",
+      "name": "Riviera Harbor Circuit",
+      "country": "Monaco",
+      "style": "STREET_TECHNICAL",
+      "widthMeters": 10.6,
+      "asphaltRoughness": 0.74,
+      "gripMultiplier": 0.94,
+      "downforceImportance": 0.98,
+      "pitEntryFrac": 0.91,
+      "pitExitFrac": 0.05,
+      "pitLossSeconds": 18.2,
+      "pitSide": -1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.93,
+          "startFrac": 0.98,
+          "endFrac": 0.08
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.988,
+          "endFrac": 0.012,
+          "severity": 1.0
+        },
+        {
+          "startFrac": 0.273,
+          "endFrac": 0.293,
+          "severity": 0.43
+        },
+        {
+          "startFrac": 0.344,
+          "endFrac": 0.371,
+          "severity": 0.59
+        },
+        {
+          "startFrac": 0.406,
+          "endFrac": 0.434,
+          "severity": 0.59
+        },
+        {
+          "startFrac": 0.465,
+          "endFrac": 0.492,
+          "severity": 0.73
+        },
+        {
+          "startFrac": 0.887,
+          "endFrac": 0.914,
+          "severity": 0.96
+        }
+      ],
+      "baseTrackTempC": 27.0,
+      "rainProbability": 0.24,
+      "controlPoints": [
+        {
+          "x": -568.72,
+          "y": -198.57
+        },
+        {
+          "x": -217.99,
+          "y": -226.63
+        },
+        {
+          "x": 202.88,
+          "y": -226.63
+        },
+        {
+          "x": 399.29,
+          "y": -317.82
+        },
+        {
+          "x": 560.63,
+          "y": -170.51
+        },
+        {
+          "x": 448.4,
+          "y": 11.87
+        },
+        {
+          "x": 560.63,
+          "y": 180.22
+        },
+        {
+          "x": 343.18,
+          "y": 320.51
+        },
+        {
+          "x": 62.59,
+          "y": 194.25
+        },
+        {
+          "x": -189.93,
+          "y": 306.49
+        },
+        {
+          "x": -442.46,
+          "y": 208.28
+        },
+        {
+          "x": -659.91,
+          "y": 11.87
+        },
+        {
+          "x": -498.58,
+          "y": -93.35
+        }
+      ]
+    },
+    {
+      "id": "kurogane_ring",
+      "name": "Fujiyama Crest Ring",
+      "country": "Japan",
+      "style": "SWEEPING_ESSES",
+      "widthMeters": 13.4,
+      "asphaltRoughness": 1.22,
+      "gripMultiplier": 1.04,
+      "downforceImportance": 0.82,
+      "pitEntryFrac": 0.91,
+      "pitExitFrac": 0.05,
+      "pitLossSeconds": 20.8,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.93,
+          "startFrac": 0.97,
+          "endFrac": 0.13
+        },
+        {
+          "detectionFrac": 0.64,
+          "startFrac": 0.7,
+          "endFrac": 0.81
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.988,
+          "endFrac": 0.008,
+          "severity": 0.69
+        },
+        {
+          "startFrac": 0.344,
+          "endFrac": 0.367,
+          "severity": 0.54
+        },
+        {
+          "startFrac": 0.492,
+          "endFrac": 0.512,
+          "severity": 0.53
+        },
+        {
+          "startFrac": 0.551,
+          "endFrac": 0.574,
+          "severity": 0.82
+        },
+        {
+          "startFrac": 0.898,
+          "endFrac": 0.918,
+          "severity": 0.44
+        }
+      ],
+      "baseTrackTempC": 24.0,
+      "rainProbability": 0.38,
+      "controlPoints": [
+        {
+          "x": -1021.08,
+          "y": -409.43
+        },
+        {
+          "x": -236.25,
+          "y": -437.46
+        },
+        {
+          "x": 576.61,
+          "y": -395.42
+        },
+        {
+          "x": 1011.07,
+          "y": -213.23
+        },
+        {
+          "x": 828.88,
+          "y": -17.02
+        },
+        {
+          "x": 548.58,
+          "y": -87.09
+        },
+        {
+          "x": 394.42,
+          "y": 109.12
+        },
+        {
+          "x": 688.73,
+          "y": 305.32
+        },
+        {
+          "x": 338.36,
+          "y": 473.5
+        },
+        {
+          "x": -110.12,
+          "y": 361.38
+        },
+        {
+          "x": -348.37,
+          "y": 165.17
+        },
+        {
+          "x": -698.74,
+          "y": 277.29
+        },
+        {
+          "x": -1049.11,
+          "y": 53.06
+        },
+        {
+          "x": -922.97,
+          "y": -185.2
+        }
+      ]
+    },
+    {
+      "id": "vermeulen_forest",
+      "name": "Ardennes Pineway",
+      "country": "Belgium",
+      "style": "POWER_LOW_DRAG",
+      "widthMeters": 13.8,
+      "asphaltRoughness": 1.18,
+      "gripMultiplier": 1.01,
+      "downforceImportance": 0.4,
+      "pitEntryFrac": 0.93,
+      "pitExitFrac": 0.04,
+      "pitLossSeconds": 21.8,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.94,
+          "startFrac": 0.99,
+          "endFrac": 0.11
+        },
+        {
+          "detectionFrac": 0.19,
+          "startFrac": 0.24,
+          "endFrac": 0.42
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.414,
+          "endFrac": 0.43,
+          "severity": 0.4
+        }
+      ],
+      "baseTrackTempC": 19.0,
+      "rainProbability": 0.52,
+      "controlPoints": [
+        {
+          "x": -1171.66,
+          "y": -454.58
+        },
+        {
+          "x": -364.94,
+          "y": -480.19
+        },
+        {
+          "x": 441.77,
+          "y": -454.58
+        },
+        {
+          "x": 1222.88,
+          "y": -300.92
+        },
+        {
+          "x": 1543.01,
+          "y": -70.43
+        },
+        {
+          "x": 1261.3,
+          "y": 185.67
+        },
+        {
+          "x": 825.92,
+          "y": 96.04
+        },
+        {
+          "x": 672.26,
+          "y": 288.11
+        },
+        {
+          "x": 236.89,
+          "y": 416.16
+        },
+        {
+          "x": -275.31,
+          "y": 377.75
+        },
+        {
+          "x": -710.68,
+          "y": 249.7
+        },
+        {
+          "x": -1082.03,
+          "y": 300.92
+        },
+        {
+          "x": -1325.32,
+          "y": 96.04
+        },
+        {
+          "x": -1274.1,
+          "y": -249.7
+        }
+      ]
+    },
+    {
+      "id": "marina_lion",
+      "name": "Merlion Bay Street",
+      "country": "Singapore",
+      "style": "STREET_TECHNICAL",
+      "widthMeters": 11.4,
+      "asphaltRoughness": 0.84,
+      "gripMultiplier": 0.95,
+      "downforceImportance": 0.88,
+      "pitEntryFrac": 0.9,
+      "pitExitFrac": 0.05,
+      "pitLossSeconds": 23.5,
+      "pitSide": -1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.93,
+          "startFrac": 0.97,
+          "endFrac": 0.1
+        },
+        {
+          "detectionFrac": 0.48,
+          "startFrac": 0.54,
+          "endFrac": 0.66
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.988,
+          "endFrac": 0.008,
+          "severity": 0.79
+        },
+        {
+          "startFrac": 0.363,
+          "endFrac": 0.387,
+          "severity": 0.81
+        },
+        {
+          "startFrac": 0.422,
+          "endFrac": 0.441,
+          "severity": 0.39
+        },
+        {
+          "startFrac": 0.84,
+          "endFrac": 0.863,
+          "severity": 0.54
+        },
+        {
+          "startFrac": 0.906,
+          "endFrac": 0.926,
+          "severity": 0.42
+        }
+      ],
+      "baseTrackTempC": 33.0,
+      "rainProbability": 0.42,
+      "controlPoints": [
+        {
+          "x": -871.78,
+          "y": -432.8
+        },
+        {
+          "x": -174.36,
+          "y": -447.64
+        },
+        {
+          "x": 641.78,
+          "y": -432.8
+        },
+        {
+          "x": 894.04,
+          "y": -225.05
+        },
+        {
+          "x": 656.62,
+          "y": -91.51
+        },
+        {
+          "x": 671.45,
+          "y": 220.11
+        },
+        {
+          "x": 389.52,
+          "y": 383.33
+        },
+        {
+          "x": 63.06,
+          "y": 249.79
+        },
+        {
+          "x": -174.36,
+          "y": 413.01
+        },
+        {
+          "x": -575.0,
+          "y": 338.82
+        },
+        {
+          "x": -856.94,
+          "y": 131.08
+        },
+        {
+          "x": -664.03,
+          "y": -106.34
+        }
+      ]
+    },
+    {
+      "id": "styria_peaks",
+      "name": "Alpenring Nord",
+      "country": "Austria",
+      "style": "COMPACT_BULLRING",
+      "widthMeters": 13.5,
+      "asphaltRoughness": 1.08,
+      "gripMultiplier": 1.03,
+      "downforceImportance": 0.48,
+      "pitEntryFrac": 0.91,
+      "pitExitFrac": 0.05,
+      "pitLossSeconds": 18.8,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.94,
+          "startFrac": 0.98,
+          "endFrac": 0.15
+        },
+        {
+          "detectionFrac": 0.19,
+          "startFrac": 0.24,
+          "endFrac": 0.39
+        },
+        {
+          "detectionFrac": 0.43,
+          "startFrac": 0.48,
+          "endFrac": 0.61
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.391,
+          "endFrac": 0.414,
+          "severity": 0.63
+        },
+        {
+          "startFrac": 0.465,
+          "endFrac": 0.492,
+          "severity": 0.8
+        },
+        {
+          "startFrac": 0.512,
+          "endFrac": 0.535,
+          "severity": 0.73
+        },
+        {
+          "startFrac": 0.664,
+          "endFrac": 0.691,
+          "severity": 0.52
+        }
+      ],
+      "baseTrackTempC": 26.0,
+      "rainProbability": 0.34,
+      "controlPoints": [
+        {
+          "x": -874.11,
+          "y": -269.39
+        },
+        {
+          "x": -73.88,
+          "y": -306.91
+        },
+        {
+          "x": 663.83,
+          "y": -319.41
+        },
+        {
+          "x": 751.35,
+          "y": -156.86
+        },
+        {
+          "x": 463.77,
+          "y": -19.32
+        },
+        {
+          "x": 551.29,
+          "y": 155.73
+        },
+        {
+          "x": 226.2,
+          "y": 280.76
+        },
+        {
+          "x": 1.14,
+          "y": 93.21
+        },
+        {
+          "x": -211.42,
+          "y": 255.75
+        },
+        {
+          "x": -586.53,
+          "y": 218.24
+        },
+        {
+          "x": -911.62,
+          "y": 68.2
+        }
+      ]
+    },
+    {
+      "id": "albert_quay",
+      "name": "Port Phillip Park",
+      "country": "Australia",
+      "style": "MIXED_GRAND_PRIX",
+      "widthMeters": 13.2,
+      "asphaltRoughness": 0.86,
+      "gripMultiplier": 0.98,
+      "downforceImportance": 0.64,
+      "pitEntryFrac": 0.92,
+      "pitExitFrac": 0.05,
+      "pitLossSeconds": 19.6,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.93,
+          "startFrac": 0.98,
+          "endFrac": 0.12
+        },
+        {
+          "detectionFrac": 0.31,
+          "startFrac": 0.36,
+          "endFrac": 0.49
+        },
+        {
+          "detectionFrac": 0.68,
+          "startFrac": 0.73,
+          "endFrac": 0.85
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.988,
+          "endFrac": 0.008,
+          "severity": 0.87
+        },
+        {
+          "startFrac": 0.391,
+          "endFrac": 0.414,
+          "severity": 0.94
+        },
+        {
+          "startFrac": 0.445,
+          "endFrac": 0.469,
+          "severity": 0.71
+        },
+        {
+          "startFrac": 0.484,
+          "endFrac": 0.508,
+          "severity": 0.82
+        },
+        {
+          "startFrac": 0.898,
+          "endFrac": 0.922,
+          "severity": 0.56
+        },
+        {
+          "startFrac": 0.945,
+          "endFrac": 0.969,
+          "severity": 0.49
+        }
+      ],
+      "baseTrackTempC": 25.0,
+      "rainProbability": 0.22,
+      "controlPoints": [
+        {
+          "x": -1036.15,
+          "y": -310.96
+        },
+        {
+          "x": -200.94,
+          "y": -331.16
+        },
+        {
+          "x": 688.15,
+          "y": -304.22
+        },
+        {
+          "x": 1051.87,
+          "y": -149.3
+        },
+        {
+          "x": 822.86,
+          "y": 12.35
+        },
+        {
+          "x": 930.63,
+          "y": 187.47
+        },
+        {
+          "x": 499.55,
+          "y": 281.77
+        },
+        {
+          "x": 176.25,
+          "y": 120.12
+        },
+        {
+          "x": -200.94,
+          "y": 281.77
+        },
+        {
+          "x": -712.84,
+          "y": 268.3
+        },
+        {
+          "x": -1076.56,
+          "y": 79.7
+        },
+        {
+          "x": -941.85,
+          "y": -135.83
+        }
+      ]
+    },
+    {
+      "id": "northampton_airfield",
+      "name": "Stowe Airfield GP",
+      "country": "United Kingdom",
+      "style": "SWEEPING_ESSES",
+      "widthMeters": 15.0,
+      "asphaltRoughness": 1.34,
+      "gripMultiplier": 1.06,
+      "downforceImportance": 0.84,
+      "pitEntryFrac": 0.9,
+      "pitExitFrac": 0.05,
+      "pitLossSeconds": 20.2,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.22,
+          "startFrac": 0.27,
+          "endFrac": 0.41
+        },
+        {
+          "detectionFrac": 0.68,
+          "startFrac": 0.73,
+          "endFrac": 0.86
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.988,
+          "endFrac": 0.008,
+          "severity": 0.76
+        },
+        {
+          "startFrac": 0.355,
+          "endFrac": 0.379,
+          "severity": 0.7
+        },
+        {
+          "startFrac": 0.406,
+          "endFrac": 0.43,
+          "severity": 0.64
+        },
+        {
+          "startFrac": 0.449,
+          "endFrac": 0.473,
+          "severity": 0.68
+        },
+        {
+          "startFrac": 0.891,
+          "endFrac": 0.914,
+          "severity": 0.61
+        },
+        {
+          "startFrac": 0.941,
+          "endFrac": 0.965,
+          "severity": 0.71
+        }
+      ],
+      "baseTrackTempC": 20.0,
+      "rainProbability": 0.45,
+      "controlPoints": [
+        {
+          "x": -1018.12,
+          "y": -391.5
+        },
+        {
+          "x": -167.47,
+          "y": -420.33
+        },
+        {
+          "x": 668.76,
+          "y": -434.75
+        },
+        {
+          "x": 1101.3,
+          "y": -247.32
+        },
+        {
+          "x": 899.45,
+          "y": -45.47
+        },
+        {
+          "x": 1072.46,
+          "y": 141.96
+        },
+        {
+          "x": 697.6,
+          "y": 329.39
+        },
+        {
+          "x": 265.07,
+          "y": 199.63
+        },
+        {
+          "x": -23.29,
+          "y": 430.32
+        },
+        {
+          "x": -513.5,
+          "y": 401.48
+        },
+        {
+          "x": -917.19,
+          "y": 257.3
+        },
+        {
+          "x": -1162.3,
+          "y": -45.47
+        },
+        {
+          "x": -902.78,
+          "y": -175.23
+        }
+      ]
+    },
+    {
+      "id": "danube_bowl",
+      "name": "Pannonia Valley",
+      "country": "Hungary",
+      "style": "COMPACT_BULLRING",
+      "widthMeters": 12.0,
+      "asphaltRoughness": 1.06,
+      "gripMultiplier": 0.99,
+      "downforceImportance": 0.92,
+      "pitEntryFrac": 0.91,
+      "pitExitFrac": 0.05,
+      "pitLossSeconds": 19.8,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.93,
+          "startFrac": 0.98,
+          "endFrac": 0.14
+        },
+        {
+          "detectionFrac": 0.16,
+          "startFrac": 0.21,
+          "endFrac": 0.3
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.988,
+          "endFrac": 0.008,
+          "severity": 0.9
+        },
+        {
+          "startFrac": 0.367,
+          "endFrac": 0.391,
+          "severity": 0.62
+        },
+        {
+          "startFrac": 0.438,
+          "endFrac": 0.465,
+          "severity": 0.84
+        },
+        {
+          "startFrac": 0.488,
+          "endFrac": 0.512,
+          "severity": 0.53
+        },
+        {
+          "startFrac": 0.641,
+          "endFrac": 0.664,
+          "severity": 0.52
+        },
+        {
+          "startFrac": 0.867,
+          "endFrac": 0.895,
+          "severity": 0.57
+        }
+      ],
+      "baseTrackTempC": 34.0,
+      "rainProbability": 0.22,
+      "controlPoints": [
+        {
+          "x": -691.35,
+          "y": -346.24
+        },
+        {
+          "x": 64.08,
+          "y": -373.22
+        },
+        {
+          "x": 671.11,
+          "y": -359.73
+        },
+        {
+          "x": 765.54,
+          "y": -103.42
+        },
+        {
+          "x": 468.77,
+          "y": -22.48
+        },
+        {
+          "x": 549.71,
+          "y": 193.35
+        },
+        {
+          "x": 266.42,
+          "y": 341.74
+        },
+        {
+          "x": 23.61,
+          "y": 152.88
+        },
+        {
+          "x": -205.72,
+          "y": 355.23
+        },
+        {
+          "x": -556.45,
+          "y": 260.8
+        },
+        {
+          "x": -772.29,
+          "y": 44.97
+        },
+        {
+          "x": -583.43,
+          "y": -143.89
+        }
+      ]
+    },
+    {
+      "id": "paulista_ridge",
+      "name": "Serra do Sul",
+      "country": "Brazil",
+      "style": "MIXED_GRAND_PRIX",
+      "widthMeters": 13.0,
+      "asphaltRoughness": 1.16,
+      "gripMultiplier": 1.0,
+      "downforceImportance": 0.7,
+      "pitEntryFrac": 0.9,
+      "pitExitFrac": 0.06,
+      "pitLossSeconds": 20.6,
+      "pitSide": -1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.93,
+          "startFrac": 0.98,
+          "endFrac": 0.15
+        },
+        {
+          "detectionFrac": 0.24,
+          "startFrac": 0.29,
+          "endFrac": 0.43
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.988,
+          "endFrac": 0.008,
+          "severity": 1.0
+        },
+        {
+          "startFrac": 0.383,
+          "endFrac": 0.41,
+          "severity": 0.64
+        },
+        {
+          "startFrac": 0.457,
+          "endFrac": 0.484,
+          "severity": 0.82
+        },
+        {
+          "startFrac": 0.5,
+          "endFrac": 0.527,
+          "severity": 0.9
+        },
+        {
+          "startFrac": 0.66,
+          "endFrac": 0.684,
+          "severity": 0.61
+        },
+        {
+          "startFrac": 0.887,
+          "endFrac": 0.914,
+          "severity": 0.63
+        }
+      ],
+      "baseTrackTempC": 29.0,
+      "rainProbability": 0.48,
+      "controlPoints": [
+        {
+          "x": -751.4,
+          "y": 272.67
+        },
+        {
+          "x": -39.55,
+          "y": 347.6
+        },
+        {
+          "x": 659.82,
+          "y": 297.65
+        },
+        {
+          "x": 822.17,
+          "y": 72.85
+        },
+        {
+          "x": 534.93,
+          "y": -64.52
+        },
+        {
+          "x": 609.86,
+          "y": -226.88
+        },
+        {
+          "x": 235.2,
+          "y": -276.83
+        },
+        {
+          "x": 35.38,
+          "y": -77.01
+        },
+        {
+          "x": -189.41,
+          "y": -264.34
+        },
+        {
+          "x": -564.07,
+          "y": -214.39
+        },
+        {
+          "x": -751.4,
+          "y": -2.08
+        },
+        {
+          "x": -601.54,
+          "y": 135.29
+        }
+      ]
+    },
+    {
+      "id": "caspian_fortress",
+      "name": "Caspian Boulevard",
+      "country": "Azerbaijan",
+      "style": "STREET_TECHNICAL",
+      "widthMeters": 11.0,
+      "asphaltRoughness": 0.76,
+      "gripMultiplier": 0.93,
+      "downforceImportance": 0.36,
+      "pitEntryFrac": 0.94,
+      "pitExitFrac": 0.04,
+      "pitLossSeconds": 20.1,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.89,
+          "startFrac": 0.94,
+          "endFrac": 0.16
+        },
+        {
+          "detectionFrac": 0.2,
+          "startFrac": 0.25,
+          "endFrac": 0.37
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.988,
+          "endFrac": 0.004,
+          "severity": 0.41
+        },
+        {
+          "startFrac": 0.582,
+          "endFrac": 0.605,
+          "severity": 0.51
+        }
+      ],
+      "baseTrackTempC": 26.0,
+      "rainProbability": 0.1,
+      "controlPoints": [
+        {
+          "x": -1374.16,
+          "y": -263.05
+        },
+        {
+          "x": -509.01,
+          "y": -268.9
+        },
+        {
+          "x": 379.51,
+          "y": -268.9
+        },
+        {
+          "x": 1174.51,
+          "y": -257.2
+        },
+        {
+          "x": 1209.58,
+          "y": -17.54
+        },
+        {
+          "x": 893.92,
+          "y": 157.83
+        },
+        {
+          "x": 543.19,
+          "y": 29.23
+        },
+        {
+          "x": 426.28,
+          "y": 216.29
+        },
+        {
+          "x": 52.16,
+          "y": 251.36
+        },
+        {
+          "x": -169.97,
+          "y": 64.3
+        },
+        {
+          "x": -462.25,
+          "y": 216.29
+        },
+        {
+          "x": -859.75,
+          "y": 122.76
+        },
+        {
+          "x": -1304.01,
+          "y": 17.54
+        }
+      ]
+    },
+    {
+      "id": "st_lawrence_isle",
+      "name": "Ile Notre-Nord",
+      "country": "Canada",
+      "style": "POWER_LOW_DRAG",
+      "widthMeters": 12.4,
+      "asphaltRoughness": 0.8,
+      "gripMultiplier": 0.97,
+      "downforceImportance": 0.38,
+      "pitEntryFrac": 0.92,
+      "pitExitFrac": 0.05,
+      "pitLossSeconds": 18.9,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.9,
+          "startFrac": 0.95,
+          "endFrac": 0.08
+        },
+        {
+          "detectionFrac": 0.64,
+          "startFrac": 0.69,
+          "endFrac": 0.85
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.453,
+          "endFrac": 0.473,
+          "severity": 0.49
+        },
+        {
+          "startFrac": 0.598,
+          "endFrac": 0.617,
+          "severity": 0.43
+        },
+        {
+          "startFrac": 0.953,
+          "endFrac": 0.969,
+          "severity": 0.42
+        }
+      ],
+      "baseTrackTempC": 23.0,
+      "rainProbability": 0.32,
+      "controlPoints": [
+        {
+          "x": -903.78,
+          "y": -140.45
+        },
+        {
+          "x": -219.84,
+          "y": -177.09
+        },
+        {
+          "x": 415.25,
+          "y": -177.09
+        },
+        {
+          "x": 928.21,
+          "y": -140.45
+        },
+        {
+          "x": 989.27,
+          "y": 30.53
+        },
+        {
+          "x": 708.37,
+          "y": 116.03
+        },
+        {
+          "x": 415.25,
+          "y": -6.11
+        },
+        {
+          "x": 244.26,
+          "y": 164.88
+        },
+        {
+          "x": -268.69,
+          "y": 158.77
+        },
+        {
+          "x": -561.81,
+          "y": 54.96
+        },
+        {
+          "x": -781.65,
+          "y": 122.13
+        },
+        {
+          "x": -964.85,
+          "y": -6.11
+        }
+      ]
+    },
+    {
+      "id": "lone_star_apex",
+      "name": "Brazos Valley GP",
+      "country": "United States",
+      "style": "SWEEPING_ESSES",
+      "widthMeters": 14.4,
+      "asphaltRoughness": 1.24,
+      "gripMultiplier": 1.01,
+      "downforceImportance": 0.72,
+      "pitEntryFrac": 0.9,
+      "pitExitFrac": 0.05,
+      "pitLossSeconds": 20.9,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.93,
+          "startFrac": 0.98,
+          "endFrac": 0.1
+        },
+        {
+          "detectionFrac": 0.48,
+          "startFrac": 0.53,
+          "endFrac": 0.72
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.988,
+          "endFrac": 0.008,
+          "severity": 0.82
+        },
+        {
+          "startFrac": 0.332,
+          "endFrac": 0.359,
+          "severity": 1.0
+        },
+        {
+          "startFrac": 0.445,
+          "endFrac": 0.469,
+          "severity": 0.82
+        },
+        {
+          "startFrac": 0.52,
+          "endFrac": 0.547,
+          "severity": 0.95
+        },
+        {
+          "startFrac": 0.887,
+          "endFrac": 0.906,
+          "severity": 0.52
+        },
+        {
+          "startFrac": 0.941,
+          "endFrac": 0.965,
+          "severity": 0.55
+        }
+      ],
+      "baseTrackTempC": 32.0,
+      "rainProbability": 0.18,
+      "controlPoints": [
+        {
+          "x": -920.33,
+          "y": -380.35
+        },
+        {
+          "x": -110.35,
+          "y": -406.06
+        },
+        {
+          "x": 609.62,
+          "y": -341.78
+        },
+        {
+          "x": 956.76,
+          "y": -200.35
+        },
+        {
+          "x": 673.91,
+          "y": -71.78
+        },
+        {
+          "x": 442.49,
+          "y": 95.35
+        },
+        {
+          "x": 802.48,
+          "y": 288.21
+        },
+        {
+          "x": 365.35,
+          "y": 455.34
+        },
+        {
+          "x": -251.78,
+          "y": 416.77
+        },
+        {
+          "x": -740.33,
+          "y": 288.21
+        },
+        {
+          "x": -1023.18,
+          "y": 31.07
+        },
+        {
+          "x": -804.62,
+          "y": -174.64
+        }
+      ]
+    },
+    {
+      "id": "coral_corniche",
+      "name": "Red Sea Corniche",
+      "country": "Saudi Arabia",
+      "style": "STREET_TECHNICAL",
+      "widthMeters": 11.8,
+      "asphaltRoughness": 0.82,
+      "gripMultiplier": 0.99,
+      "downforceImportance": 0.34,
+      "pitEntryFrac": 0.92,
+      "pitExitFrac": 0.05,
+      "pitLossSeconds": 19.4,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.93,
+          "startFrac": 0.98,
+          "endFrac": 0.12
+        },
+        {
+          "detectionFrac": 0.52,
+          "startFrac": 0.57,
+          "endFrac": 0.72
+        },
+        {
+          "detectionFrac": 0.76,
+          "startFrac": 0.8,
+          "endFrac": 0.9
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.449,
+          "endFrac": 0.469,
+          "severity": 0.47
+        }
+      ],
+      "baseTrackTempC": 31.0,
+      "rainProbability": 0.04,
+      "controlPoints": [
+        {
+          "x": -1274.17,
+          "y": -177.36
+        },
+        {
+          "x": -540.25,
+          "y": -275.22
+        },
+        {
+          "x": 144.75,
+          "y": -140.67
+        },
+        {
+          "x": 756.35,
+          "y": -275.22
+        },
+        {
+          "x": 1490.27,
+          "y": -116.2
+        },
+        {
+          "x": 1331.25,
+          "y": 128.44
+        },
+        {
+          "x": 780.81,
+          "y": 91.74
+        },
+        {
+          "x": 413.85,
+          "y": 250.76
+        },
+        {
+          "x": -50.97,
+          "y": 128.44
+        },
+        {
+          "x": -589.18,
+          "y": 238.52
+        },
+        {
+          "x": -1115.15,
+          "y": 140.67
+        },
+        {
+          "x": -1347.56,
+          "y": 6.12
+        }
+      ]
+    },
+    {
+      "id": "north_sea_dunes",
+      "name": "Duinrand Circuit",
+      "country": "Netherlands",
+      "style": "COMPACT_BULLRING",
+      "widthMeters": 11.6,
+      "asphaltRoughness": 1.14,
+      "gripMultiplier": 1.05,
+      "downforceImportance": 0.86,
+      "pitEntryFrac": 0.91,
+      "pitExitFrac": 0.05,
+      "pitLossSeconds": 19.2,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.91,
+          "startFrac": 0.96,
+          "endFrac": 0.14
+        },
+        {
+          "detectionFrac": 0.56,
+          "startFrac": 0.62,
+          "endFrac": 0.74
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.406,
+          "endFrac": 0.43,
+          "severity": 0.56
+        },
+        {
+          "startFrac": 0.477,
+          "endFrac": 0.504,
+          "severity": 0.74
+        },
+        {
+          "startFrac": 0.52,
+          "endFrac": 0.547,
+          "severity": 0.75
+        },
+        {
+          "startFrac": 0.668,
+          "endFrac": 0.695,
+          "severity": 0.58
+        }
+      ],
+      "baseTrackTempC": 21.0,
+      "rainProbability": 0.36,
+      "controlPoints": [
+        {
+          "x": -783.05,
+          "y": -330.57
+        },
+        {
+          "x": 42.2,
+          "y": -369.25
+        },
+        {
+          "x": 686.93,
+          "y": -278.99
+        },
+        {
+          "x": 764.3,
+          "y": -8.21
+        },
+        {
+          "x": 467.72,
+          "y": 69.16
+        },
+        {
+          "x": 493.51,
+          "y": 249.69
+        },
+        {
+          "x": 158.25,
+          "y": 262.58
+        },
+        {
+          "x": -22.27,
+          "y": 56.27
+        },
+        {
+          "x": -280.16,
+          "y": 249.69
+        },
+        {
+          "x": -654.11,
+          "y": 159.42
+        },
+        {
+          "x": -873.31,
+          "y": -59.78
+        }
+      ]
+    },
+    {
+      "id": "yangtze_international",
+      "name": "Pudong Grand Ring",
+      "country": "China",
+      "style": "MIXED_GRAND_PRIX",
+      "widthMeters": 14.6,
+      "asphaltRoughness": 1.12,
+      "gripMultiplier": 0.99,
+      "downforceImportance": 0.66,
+      "pitEntryFrac": 0.91,
+      "pitExitFrac": 0.05,
+      "pitLossSeconds": 22.0,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.93,
+          "startFrac": 0.98,
+          "endFrac": 0.12
+        },
+        {
+          "detectionFrac": 0.58,
+          "startFrac": 0.64,
+          "endFrac": 0.84
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.988,
+          "endFrac": 0.008,
+          "severity": 0.94
+        },
+        {
+          "startFrac": 0.391,
+          "endFrac": 0.406,
+          "severity": 0.41
+        },
+        {
+          "startFrac": 0.867,
+          "endFrac": 0.895,
+          "severity": 0.64
+        },
+        {
+          "startFrac": 0.934,
+          "endFrac": 0.957,
+          "severity": 0.65
+        }
+      ],
+      "baseTrackTempC": 22.0,
+      "rainProbability": 0.3,
+      "controlPoints": [
+        {
+          "x": -957.42,
+          "y": -333.86
+        },
+        {
+          "x": -100.03,
+          "y": -362.44
+        },
+        {
+          "x": 757.36,
+          "y": -333.86
+        },
+        {
+          "x": 1171.77,
+          "y": -148.1
+        },
+        {
+          "x": 1000.29,
+          "y": 109.12
+        },
+        {
+          "x": 585.89,
+          "y": 66.25
+        },
+        {
+          "x": 357.25,
+          "y": 323.47
+        },
+        {
+          "x": -214.35,
+          "y": 423.5
+        },
+        {
+          "x": -757.36,
+          "y": 294.89
+        },
+        {
+          "x": -1057.45,
+          "y": 80.54
+        },
+        {
+          "x": -785.94,
+          "y": -119.52
+        }
+      ]
+    },
+    {
+      "id": "emilia_autodromo",
+      "name": "Autodromo Santerno",
+      "country": "Italy",
+      "style": "SWEEPING_ESSES",
+      "widthMeters": 12.4,
+      "asphaltRoughness": 1.02,
+      "gripMultiplier": 1.01,
+      "downforceImportance": 0.68,
+      "pitEntryFrac": 0.89,
+      "pitExitFrac": 0.06,
+      "pitLossSeconds": 24.4,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.91,
+          "startFrac": 0.96,
+          "endFrac": 0.16
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.398,
+          "endFrac": 0.422,
+          "severity": 0.57
+        },
+        {
+          "startFrac": 0.527,
+          "endFrac": 0.551,
+          "severity": 0.52
+        },
+        {
+          "startFrac": 0.582,
+          "endFrac": 0.605,
+          "severity": 0.49
+        }
+      ],
+      "baseTrackTempC": 24.0,
+      "rainProbability": 0.3,
+      "controlPoints": [
+        {
+          "x": -962.14,
+          "y": -286.34
+        },
+        {
+          "x": -134.68,
+          "y": -326.38
+        },
+        {
+          "x": 586.02,
+          "y": -299.68
+        },
+        {
+          "x": 1013.1,
+          "y": -112.84
+        },
+        {
+          "x": 799.56,
+          "y": 100.7
+        },
+        {
+          "x": 505.94,
+          "y": 7.28
+        },
+        {
+          "x": 372.48,
+          "y": 234.17
+        },
+        {
+          "x": 12.13,
+          "y": 114.05
+        },
+        {
+          "x": -321.52,
+          "y": 314.24
+        },
+        {
+          "x": -801.99,
+          "y": 247.51
+        },
+        {
+          "x": -1068.91,
+          "y": 7.28
+        }
+      ]
+    },
+    {
+      "id": "lusail_horizon",
+      "name": "Al Khor Night Ring",
+      "country": "Qatar",
+      "style": "SWEEPING_ESSES",
+      "widthMeters": 12.8,
+      "asphaltRoughness": 1.42,
+      "gripMultiplier": 1.05,
+      "downforceImportance": 0.8,
+      "pitEntryFrac": 0.92,
+      "pitExitFrac": 0.05,
+      "pitLossSeconds": 21.5,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.93,
+          "startFrac": 0.98,
+          "endFrac": 0.16
+        }
+      ],
+      "brakingZones": [
+        {
+          "startFrac": 0.391,
+          "endFrac": 0.418,
+          "severity": 0.77
+        },
+        {
+          "startFrac": 0.453,
+          "endFrac": 0.477,
+          "severity": 0.66
+        },
+        {
+          "startFrac": 0.492,
+          "endFrac": 0.52,
+          "severity": 0.79
+        }
+      ],
+      "baseTrackTempC": 33.0,
+      "rainProbability": 0.03,
+      "controlPoints": [
+        {
+          "x": -1139.6,
+          "y": -329.03
+        },
+        {
+          "x": -281.0,
+          "y": -342.24
+        },
+        {
+          "x": 564.4,
+          "y": -368.66
+        },
+        {
+          "x": 1000.31,
+          "y": -170.52
+        },
+        {
+          "x": 749.33,
+          "y": 14.41
+        },
+        {
+          "x": 881.42,
+          "y": 199.34
+        },
+        {
+          "x": 458.72,
+          "y": 291.81
+        },
+        {
+          "x": 88.86,
+          "y": 106.88
+        },
+        {
+          "x": -307.42,
+          "y": 318.22
+        },
+        {
+          "x": -835.79,
+          "y": 265.39
+        },
+        {
+          "x": -1179.23,
+          "y": 14.41
+        }
+      ]
+    },
+    {
+      "id": "yas_crescent",
+      "name": "Crescent Island GP",
+      "country": "UAE",
+      "style": "MIXED_GRAND_PRIX",
+      "widthMeters": 13.4,
+      "asphaltRoughness": 0.92,
+      "gripMultiplier": 1.0,
+      "downforceImportance": 0.58,
+      "pitEntryFrac": 0.91,
+      "pitExitFrac": 0.05,
+      "pitLossSeconds": 21.0,
+      "pitSide": 1,
+      "drsZones": [
+        {
+          "detectionFrac": 0.3,
+          "startFrac": 0.35,
+          "endFrac": 0.52
+        },
+        {
+          "detectionFrac": 0.56,
+          "startFrac": 0.61,
+          "endFrac": 0.74
+        }
+      ],
+      "brakingZones": [],
+      "baseTrackTempC": 30.0,
+      "rainProbability": 0.03,
+      "controlPoints": [
+        {
+          "x": -1139.98,
+          "y": -303.36
+        },
+        {
+          "x": -279.66,
+          "y": -329.43
+        },
+        {
+          "x": 580.66,
+          "y": -329.43
+        },
+        {
+          "x": 1075.99,
+          "y": -186.05
+        },
+        {
+          "x": 1049.92,
+          "y": 74.66
+        },
+        {
+          "x": 658.87,
+          "y": 100.73
+        },
+        {
+          "x": 450.31,
+          "y": 270.18
+        },
+        {
+          "x": 7.11,
+          "y": 191.97
+        },
+        {
+          "x": -357.87,
+          "y": 296.25
+        },
+        {
+          "x": -853.21,
+          "y": 231.08
+        },
+        {
+          "x": -1192.12,
+          "y": -16.59
+        }
+      ]
+    }
+  ]
+}
