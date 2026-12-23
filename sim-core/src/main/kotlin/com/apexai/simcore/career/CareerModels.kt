@@ -8,9 +8,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 enum class RdSubsystem(val label: String) {
-    POWER_UNIT("Power Unit"),
-    AERO("Aerodynamics"),
-    CHASSIS("Chassis & Susp.")
+    POWER_UNIT("動力單元"),
+    AERO("空氣力學"),
+    CHASSIS("底盤懸吊")
 }
 
 @Serializable
@@ -20,9 +20,9 @@ enum class RdRiskLevel(
     val baseGain: Double,
     val correlationErrorProb: Double
 ) {
-    CONSERVATIVE("Conservative", 6.5, 1.45, 0.03),
-    BALANCED("Balanced", 10.5, 2.55, 0.09),
-    AGGRESSIVE("Aggressive", 15.0, 4.10, 0.22)
+    CONSERVATIVE("保守研發", 6.5, 1.45, 0.03),
+    BALANCED("均衡研發", 10.5, 2.55, 0.09),
+    AGGRESSIVE("激進研發", 15.0, 4.10, 0.22)
 }
 
 @Serializable

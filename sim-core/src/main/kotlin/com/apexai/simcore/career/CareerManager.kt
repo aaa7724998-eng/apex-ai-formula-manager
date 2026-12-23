@@ -344,7 +344,7 @@ object CareerManager {
             nextTeams = RdEngine.applyRegulationReset(nextTeams, rng.fork(9090L))
             nextRegSeason = state.season + rng.nextInt(3, 5)
             regSeasons = state.regulationResetSeasons + state.season
-            regLog.add("Season ${state.season + 1}: MAJOR REGULATION RESET! Grid parity shuffled.")
+            regLog.add("第 ${state.season + 1} 季：跨季規則大改！車隊實力重新洗牌。")
         } else {
             nextRegSeason = state.nextRegulationResetSeason
             regSeasons = state.regulationResetSeasons

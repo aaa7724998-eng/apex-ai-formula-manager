@@ -8,9 +8,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 enum class ThermalTier(val label: String, val reduceParticles: Boolean, val disableGlow: Boolean) {
-    NORMAL("COOL", false, false),
-    MODERATE("WARM", true, false),
-    SEVERE("HOT", true, true)
+    NORMAL("溫控正常", false, false),
+    MODERATE("偏溫降效", true, false),
+    SEVERE("過熱降載", true, true)
 }
 
 /**

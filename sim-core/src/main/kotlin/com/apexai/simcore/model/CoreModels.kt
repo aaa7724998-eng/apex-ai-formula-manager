@@ -27,9 +27,9 @@ enum class TyreCompound(
 
 @Serializable
 enum class WeatherCondition(val displayName: String, val targetWetness: Double, val rainIntensity: Double) {
-    DRY("Dry", 0.0, 0.0),
-    LIGHT_RAIN("Light Rain", 0.48, 0.0095),
-    HEAVY_RAIN("Heavy Rain", 0.94, 0.0220)
+    DRY("晴朗乾地", 0.0, 0.0),
+    LIGHT_RAIN("小雨", 0.48, 0.0095),
+    HEAVY_RAIN("大雨", 0.94, 0.0220)
 }
 
 @Serializable
@@ -49,11 +49,11 @@ enum class PushMode(
     val fuelBurnFactor: Double,
     val ersDeployRate: Double
 ) {
-    OVERDRIVE("Overdrive", 1.026, 1.38, 1.28, 1.18, 0.110),
-    PUSH("Push", 1.012, 1.16, 1.12, 1.07, 0.075),
-    STANDARD("Balanced", 1.000, 1.00, 1.00, 1.00, 0.045),
-    CONSERVE("Conserve", 0.986, 0.79, 0.84, 0.90, 0.015),
-    SUPER_SAVE("Tyre Save", 0.972, 0.62, 0.70, 0.82, -0.020)
+    OVERDRIVE("全力推進", 1.026, 1.38, 1.28, 1.18, 0.110),
+    PUSH("積極進攻", 1.012, 1.16, 1.12, 1.07, 0.075),
+    STANDARD("標準節奏", 1.000, 1.00, 1.00, 1.00, 0.045),
+    CONSERVE("省胎巡航", 0.986, 0.79, 0.84, 0.90, 0.015),
+    SUPER_SAVE("神級保胎", 0.972, 0.62, 0.70, 0.82, -0.020)
 }
 
 @Serializable
@@ -65,19 +65,19 @@ enum class CarStatus {
 
 @Serializable
 enum class TeamOrderType(val label: String) {
-    NONE("Free Race"),
-    SWAP_POSITIONS("Swap Positions"),
-    HOLD_UP_RIVALS("Hold Up Rivals"),
-    SLIPSTREAM_TOW("Slipstream Tow")
+    NONE("自由競爭"),
+    SWAP_POSITIONS("車隊讓車"),
+    HOLD_UP_RIVALS("壓車掩護"),
+    SLIPSTREAM_TOW("尾流牽引")
 }
 
 @Serializable
 enum class TrainingFocus(val label: String) {
-    BALANCED("Balanced"),
-    ONE_LAP_PACE("Quali / Pace"),
-    TYRE_MASTERY("Tyre Mastery"),
-    RACECRAFT("Overtake & Defense"),
-    WET_SPECIALIST("Wet Specialist")
+    BALANCED("均衡發展"),
+    ONE_LAP_PACE("單圈極速"),
+    TYRE_MASTERY("輪胎管理"),
+    RACECRAFT("攻防纏鬥"),
+    WET_SPECIALIST("雨戰專精")
 }
 
 @Serializable
@@ -230,14 +230,14 @@ data class StrategyGenome(
     companion object {
         const val DIMENSIONS = 8
         val DIMENSION_NAMES = listOf(
-            "Braking",
-            "Apex Cut",
-            "Exit Throttle",
-            "Lift & Coast",
-            "Overtake Risk",
-            "Defense Weave",
-            "Pit Window",
-            "Wet Caution"
+            "煞車點偏移",
+            "切彎吃路肩",
+            "出彎給油",
+            "滑行省胎",
+            "超車風險",
+            "防守佔位",
+            "進站視窗",
+            "濕地保守度"
         )
 
         fun baseline(): StrategyGenome = StrategyGenome()

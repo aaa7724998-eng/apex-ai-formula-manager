@@ -69,7 +69,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 CareerManager.runQualifyingForCurrentRound(cur)
             }
             val p1 = qual.entries.firstOrNull()
-            updateAndSave(next, "Qualifying complete — Pole: ${p1?.driverCode} (${"%.2f".format(p1?.bestLapSeconds ?: 0.0)}s)")
+            updateAndSave(next, "排位賽結束 — 桿位：${p1?.driverCode}（${"%.2f".format(p1?.bestLapSeconds ?: 0.0)}s）")
             _isBusy.value = false
         }
     }
@@ -117,7 +117,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             val (res, deltas) = finished
             val next = CareerManager.applyRaceResult(_career.value, res, deltas, runAiRd = true)
             val winner = res.results.firstOrNull()
-            updateAndSave(next, "Race finished — P1 ${winner?.driverCode ?: ""} (+${winner?.pointsAwarded ?: 0} pts)")
+            updateAndSave(next, "正賽結束 — 冠軍：${winner?.driverCode ?: ""}（+${winner?.pointsAwarded ?: 0} 分）")
         }
         _screen.value = AppScreen.Hub
     }
@@ -130,7 +130,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 CareerManager.simulateWeekendHeadless(_career.value)
             }
             val w = next.lastRaceResult?.results?.firstOrNull()
-            updateAndSave(next, "R${next.currentRoundIndex} Complete — Winner: ${w?.driverCode ?: ""}")
+            updateAndSave(next, "第 ${next.currentRoundIndex} 站結束 — 冠軍：${w?.driverCode ?: ""}")
             _isBusy.value = false
         }
     }
@@ -143,8 +143,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 CareerManager.simulateSeasonHeadless(_career.value, advanceSeason = true)
             }
             val msg = summary?.let {
-                "S${it.season} Complete! WDC: ${it.wdcDriverName} | WCC: ${it.wccTeamName}${if (it.regulationReset) " [REG RESET]" else ""}"
-            } ?: "Season complete!"
+                "第 ${it.season} 季完成！年度車手：${it.wdcDriverName}｜年度車隊：${it.wccTeamName}${if (it.regulationReset) "［規則大改］" else ""}"
+            } ?: "賽季完成！"
             updateAndSave(next, msg)
             _isBusy.value = false
         }
@@ -157,17 +157,17 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             val (next, summary) = withContext(Dispatchers.Default) {
                 CareerManager.advanceToNextSeason(_career.value)
             }
-            updateAndSave(next, "Welcome to Season ${next.season}! Prev WDC: ${summary.wdcDriverName}")
+            updateAndSave(next, "進入第 ${next.season} 季！上季冠軍：${summary.wdcDriverName}")
             _isBusy.value = false
         }
     }
 
     fun setDriverTrainingFocus(driverId: String, focus: TrainingFocus) {
-        updateAndSave(CareerManager.setDriverTrainingFocus(_career.value, driverId, focus), "Training focus updated: ${focus.label}")
+        updateAndSave(CareerManager.setDriverTrainingFocus(_career.value, driverId, focus), "已切換訓練重心：${focus.label}")
     }
 
     fun signDriver(incomingId: String, replaceId: String) {
-        updateAndSave(CareerManager.signDriverToPlayerTeam(_career.value, incomingId, replaceId), "Driver contract signed!")
+        updateAndSave(CareerManager.signDriverToPlayerTeam(_career.value, incomingId, replaceId), "車手簽約完成！")
     }
 
     fun runRdProject(sub: RdSubsystem, risk: RdRiskLevel) {
@@ -198,7 +198,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val seed = System.currentTimeMillis()
         val fresh = DefaultRosterFactory.createNewCareer(seed = seed)
         val applied = _activeNamingPack.value?.let { DefaultRosterFactory.applyNamingPack(fresh, it) } ?: fresh
-        updateAndSave(applied, "New career started!")
+        updateAndSave(applied, "已開始全新生涯存檔！")
     }
 
     // ---- SAF Save JSON Export / Import ----
@@ -207,9 +207,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             val res = runCatching {
                 getApplication<Application>().contentResolver.openOutputStream(uri)?.use { out ->
                     saveRepo.exportCareerToStream(_career.value, out).getOrThrow()
-                } ?: error("Failed to open output stream")
+                } ?: error("無法開啟輸出檔案串流")
             }
-            _statusMessage.value = if (res.isSuccess) "Save exported successfully!" else "Export failed: ${res.exceptionOrNull()?.message}"
+            _statusMessage.value = if (res.isSuccess) "存檔 JSON 匯出成功！" else "匯出失敗：${res.exceptionOrNull()?.message}"
         }
     }
 
@@ -218,14 +218,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             val res = runCatching {
                 getApplication<Application>().contentResolver.openInputStream(uri)?.use { input ->
                     saveRepo.importCareerFromStream(input).getOrThrow()
-                } ?: error("Failed to open input stream")
+                } ?: error("無法開啟輸入檔案串流")
             }
             res.onSuccess { imported ->
                 _career.value = imported
                 saveRepo.saveCareer(imported)
-                _statusMessage.value = "Save imported (Season ${imported.season}, Round ${imported.currentRoundIndex + 1})!"
+                _statusMessage.value = "存檔匯入成功（第 ${imported.season} 季，第 ${imported.currentRoundIndex + 1} 站）！"
             }.onFailure { err ->
-                _statusMessage.value = "Import rejected: ${err.message}"
+                _statusMessage.value = "存檔格式錯誤，已拒絕匯入：${err.message}"
             }
         }
     }
@@ -242,9 +242,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 saveRepo.saveNamingPack(pack)
                 _activeNamingPack.value = pack
                 val updated = DefaultRosterFactory.applyNamingPack(_career.value, pack)
-                updateAndSave(updated, "Applied naming pack: ${pack.displayName}")
+                updateAndSave(updated, "已套用名稱包：${pack.displayName}")
             }.onFailure {
-                _statusMessage.value = "Failed to load naming pack: ${it.message}"
+                _statusMessage.value = "載入名稱包失敗：${it.message}"
             }
         }
     }
@@ -266,7 +266,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 if (base != null) d.copy(name = base.name, code = base.code) else d
             }
         )
-        updateAndSave(restored, "Restored original default naming pack.")
+        updateAndSave(restored, "已恢復預設原創名稱包。")
     }
 
     fun importNamingPackFromUri(uri: Uri) {
@@ -274,14 +274,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             runCatching {
                 val raw = getApplication<Application>().contentResolver.openInputStream(uri)?.use {
                     it.bufferedReader(Charsets.UTF_8).readText()
-                } ?: error("Cannot read naming pack URI")
+                } ?: error("無法讀取名稱包檔案")
                 val pack = saveRepo.decodeNamingPackJson(raw).getOrThrow()
                 saveRepo.saveNamingPack(pack)
                 _activeNamingPack.value = pack
                 val updated = DefaultRosterFactory.applyNamingPack(_career.value, pack)
-                updateAndSave(updated, "Imported naming pack: ${pack.displayName}")
+                updateAndSave(updated, "已匯入名稱包：${pack.displayName}")
             }.onFailure {
-                _statusMessage.value = "Naming pack error: ${it.message}"
+                _statusMessage.value = "名稱包格式錯誤：${it.message}"
             }
         }
     }
@@ -298,10 +298,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                         w.write(raw)
                         w.flush()
                     }
-                } ?: error("Cannot open output stream")
-                _statusMessage.value = "Exported editable naming pack template JSON!"
+                } ?: error("無法開啟輸出檔案串流")
+                _statusMessage.value = "已匯出可編輯的名稱包範本 JSON！"
             }.onFailure {
-                _statusMessage.value = "Template export failed: ${it.message}"
+                _statusMessage.value = "範本匯出失敗：${it.message}"
             }
         }
     }

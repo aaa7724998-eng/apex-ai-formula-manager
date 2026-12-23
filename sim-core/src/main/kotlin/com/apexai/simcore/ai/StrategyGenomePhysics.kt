@@ -70,13 +70,13 @@ object StrategyGenomePhysics {
     fun classifyArchetype(driver: Driver): String {
         val g = driver.genome
         return when {
-            g.brakingPointOffset > 0.68f && g.overtakeRiskThreshold > 0.65f -> "Late-Brake Charger"
-            g.liftAndCoastRatio > 0.64f && g.pitWindowBias > 0.62f -> "Tyre Whisperer"
-            g.defendWeaveBias > 0.66f -> "Iron Wall Defender"
-            g.apexCutBias > 0.68f && g.exitThrottleAggression > 0.65f -> "Kerb Apex Hunter"
-            g.wetWeatherCaution < 0.34f -> "Rain Master"
-            g.pitWindowBias < 0.35f -> "Undercut Tactician"
-            else -> "Balanced All-Rounder"
+            g.brakingPointOffset > 0.68f && g.overtakeRiskThreshold > 0.65f -> "晚煞猛攻型"
+            g.liftAndCoastRatio > 0.64f && g.pitWindowBias > 0.62f -> "保胎大師型"
+            g.defendWeaveBias > 0.66f -> "鐵壁防守型"
+            g.apexCutBias > 0.68f && g.exitThrottleAggression > 0.65f -> "吃路肩極限型"
+            g.wetWeatherCaution < 0.34f -> "雨戰之王"
+            g.pitWindowBias < 0.35f -> "提前進站型"
+            else -> "全能均衡型"
         }
     }
 

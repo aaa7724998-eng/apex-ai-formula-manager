@@ -29,7 +29,7 @@ import java.util.concurrent.Executors
 import kotlin.math.PI
 
 enum class SimSpeed(val multiplier: Int, val label: String) {
-    PAUSE(0, "II"),
+    PAUSE(0, "暫停"),
     X1(1, "1x"),
     X2(2, "2x"),
     X4(4, "4x"),
@@ -399,7 +399,7 @@ class LiveRaceController(
     fun requestPitStop(driverId: String, compound: TyreCompound) {
         scope.launch {
             engine.requestPitStop(driverId, compound)
-            engine.logEvent(engine.leaderLap, "Team call: ${engine.findCar(driverId)?.driver?.code ?: ""} BOX for ${compound.shortCode}", "STRATEGY")
+            engine.logEvent(engine.leaderLap, "車隊指令：${engine.findCar(driverId)?.driver?.code ?: ""} 進站換裝 ${compound.shortCode}", "STRATEGY")
             _hudState.value = buildHudSnapshot()
         }
     }

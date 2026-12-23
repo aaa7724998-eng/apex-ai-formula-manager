@@ -89,6 +89,6 @@ class RacecraftAndRdTest {
         val wingRec = SmartAutoAdvisor.evaluate(engine, car)
         assertNotNull(wingRec)
         assertTrue(wingRec.urgency == SmartAutoAdvisor.URGENCY_CRITICAL)
-        assertTrue(wingRec.title.contains("Wing"), "Advisor must prioritize front wing repair")
+        assertTrue(wingRec.title.contains("前翼"), "Advisor must prioritize front wing repair")
     }
 }

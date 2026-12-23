@@ -24,11 +24,11 @@ data class BrakingZoneDef(
 
 @Serializable
 enum class TrackStyle(val label: String) {
-    STREET_TECHNICAL("Street Technical"),
-    POWER_LOW_DRAG("High-Speed Power"),
-    SWEEPING_ESSES("Sweeping S-Curves"),
-    MIXED_GRAND_PRIX("Mixed Grand Prix"),
-    COMPACT_BULLRING("Compact Bullring")
+    STREET_TECHNICAL("街道技術賽道"),
+    POWER_LOW_DRAG("低阻高速賽道"),
+    SWEEPING_ESSES("高速連續 S 彎"),
+    MIXED_GRAND_PRIX("綜合大獎賽道"),
+    COMPACT_BULLRING("緊湊短圈賽道")
 }
 
 @Serializable

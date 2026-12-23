@@ -101,26 +101,26 @@ fun TelemetryDrawer(
                     .padding(horizontal = 12.dp, vertical = 8.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text("CLOSE", color = ApexColors.TextPrimary, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Text("關閉", color = ApexColors.TextPrimary, fontSize = 10.sp, fontWeight = FontWeight.Bold)
             }
         }
 
         // Live KPI strip
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            MiniKpi("SPD", "${selectedRow.speedKmh.toInt()}", "km/h", ApexColors.Cyan, Modifier.weight(1f))
+            MiniKpi("車速", "${selectedRow.speedKmh.toInt()}", "km/h", ApexColors.Cyan, Modifier.weight(1f))
             MiniKpi(
-                "TYRE",
+                "輪胎",
                 "${selectedRow.tyreTempC.toInt()}°",
                 "${((1f - selectedRow.tyreWear) * 100).toInt()}%",
                 ApexColors.tyreColor(selectedRow.compound),
                 Modifier.weight(1f)
             )
-            MiniKpi("FUEL", "%.1f".format(selectedRow.fuelKg), "kg", ApexColors.Amber, Modifier.weight(1f))
-            MiniKpi("ERS", "${(selectedRow.ersCharge * 100).toInt()}%", if (selectedRow.drsActive) "DRS" else "CHG", ApexColors.NeonGreen, Modifier.weight(1f))
+            MiniKpi("油量", "%.1f".format(selectedRow.fuelKg), "kg", ApexColors.Amber, Modifier.weight(1f))
+            MiniKpi("電能", "${(selectedRow.ersCharge * 100).toInt()}%", if (selectedRow.drsActive) "DRS" else "充放電", ApexColors.NeonGreen, Modifier.weight(1f))
         }
 
         // 1. Live Throttle & Brake Trace
-        ChartCard(title = "THROTTLE (GREEN) / BRAKE (RED)") {
+        ChartCard(title = "油門（綠）／煞車（紅）曲線") {
             DualTraceChart(
                 seriesA = selectedRow.throttleTrace,
                 seriesB = selectedRow.brakeTrace,
@@ -133,7 +133,7 @@ fun TelemetryDrawer(
         }
 
         // 2. Tyre Temp & Wear Curves
-        ChartCard(title = "TYRE TEMP (AMBER) / WEAR (CYAN)") {
+        ChartCard(title = "胎溫（琥珀）／磨耗（青）曲線") {
             val tempNorm = FloatArray(selectedRow.tyreTempTrace.size) { ((selectedRow.tyreTempTrace[it] - 30f) / 115f).coerceIn(0f, 1f) }
             DualTraceChart(
                 seriesA = tempNorm,
@@ -147,7 +147,7 @@ fun TelemetryDrawer(
         }
 
         // 3. Lap Time Trend vs Leader
-        ChartCard(title = "LAP TIMES (YOU: CYAN | P1: AMBER)") {
+        ChartCard(title = "圈速走勢（青：本車｜琥珀：領先）") {
             LapComparisonChart(
                 driverLaps = selectedRow.lapHistory.map { it.lapTimeSeconds.toFloat() },
                 leaderLaps = leaderRow?.lapHistory?.map { it.lapTimeSeconds.toFloat() }.orEmpty(),
@@ -156,7 +156,7 @@ fun TelemetryDrawer(
         }
 
         // 4. 16-Sector Apex-Cut / Lateral Offset Heatmap
-        ChartCard(title = "16-SECTOR APEX OFFSET HEATMAP (L ↔ R)") {
+        ChartCard(title = "16 區段切線偏移熱力圖（左 ↔ 右）") {
             SectorOffsetHeatmap(
                 offsets = selectedRow.sectorOffsets,
                 modifier = Modifier.fillMaxWidth().height(26.dp)
@@ -164,7 +164,7 @@ fun TelemetryDrawer(
         }
 
         // 5. 8D Strategy Genome Bars
-        ChartCard(title = "8D EVOLVABLE STRATEGY GENOME") {
+        ChartCard(title = "8 維演化策略基因") {
             val arr = selectedRow.genome.toFloatArray()
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 for (i in arr.indices) {
@@ -206,7 +206,7 @@ fun TelemetryDrawer(
         // 6. Cross-Race / Season Evolution Reward Curve
         val history = driverModel?.genomeHistory.orEmpty()
         if (history.size >= 2) {
-            ChartCard(title = "AI EVOLUTION REWARD HISTORY (${history.size} RACES)") {
+            ChartCard(title = "AI 演化獎勵歷史（近 ${history.size} 場）") {
                 SingleLineChart(
                     values = history.map { it.reward.toFloat() },
                     color = ApexColors.Purple,

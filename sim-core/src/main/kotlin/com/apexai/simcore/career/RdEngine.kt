@@ -49,7 +49,7 @@ object RdEngine {
                 costMillions = 0.0,
                 deltaRating = 0.0,
                 negativeUpgrade = false,
-                message = "${team.shortName}: Insufficient budget/Cost Cap for ${subsystem.label}"
+                message = "${team.shortName}：預算或預算帽不足，無法研發${subsystem.label}"
             )
         }
 
@@ -100,9 +100,9 @@ object RdEngine {
 
         val sign = if (rawGain >= 0) "+" else ""
         val msg = if (negativeUpgrade) {
-            "${team.shortName} ${subsystem.label} (${risk.label}): WIND TUNNEL CORRELATION ERROR (${sign}${"%.2f".format(rawGain)})"
+            "${team.shortName} ${subsystem.label}（${risk.label}）：風洞關聯誤差（${sign}${"%.2f".format(rawGain)}）"
         } else {
-            "${team.shortName} ${subsystem.label} (${risk.label}): ${sign}${"%.2f".format(rawGain)} rating"
+            "${team.shortName} ${subsystem.label}（${risk.label}）：評分 ${sign}${"%.2f".format(rawGain)}"
         }
 
         return updatedTeam to RdProjectResult(
@@ -120,7 +120,7 @@ object RdEngine {
     fun performConceptRedesign(team: Team, rng: DeterministicRng): Pair<Team, String> {
         val cost = 18.0
         if (team.budgetMillions < cost || team.costCapSpentMillions + cost > COST_CAP_MILLIONS) {
-            return team to "${team.shortName}: Cannot afford Concept Redesign (\$18M)"
+            return team to "${team.shortName}：預算不足，無法執行概念重設計（需 \$18M）"
         }
         val newCeiling = (team.conceptCeiling + rng.nextDouble(5.5, 8.5)).coerceAtMost(112.0)
         val dip = -rng.nextDouble(1.2, 2.6)
@@ -137,7 +137,7 @@ object RdEngine {
             costCapSpentMillions = team.costCapSpentMillions + cost,
             windTunnelCalibration = (team.windTunnelCalibration - 0.05).coerceAtLeast(0.55)
         )
-        return nextTeam to "${team.shortName}: Concept redesigned! Ceiling → ${"%.1f".format(newCeiling)}"
+        return nextTeam to "${team.shortName}：概念重設計完成！上限提升至 ${"%.1f".format(newCeiling)}"
     }
 
     /** Accumulates PU, Gearbox, and Battery mileage wear after a race. */
@@ -180,21 +180,21 @@ object RdEngine {
                 val count = w.puUsedCount + 1
                 val pen = if (count > FREE_PU_ALLOCATION) 10 else 0
                 w = w.copy(powerUnitWear = 0.0, puUsedCount = count, pendingGridPenalty = w.pendingGridPenalty + pen)
-                "New Power Unit fitted (#$count${if (pen > 0) ", +${pen} grid pen" else ""})"
+                "已更換全新動力單元（第 $count 具${if (pen > 0) "，罰退 $pen 位" else ""}）"
             }
             "GBX" -> {
                 val count = w.gearboxUsedCount + 1
                 val pen = if (count > FREE_GEARBOX_ALLOCATION) 5 else 0
                 w = w.copy(gearboxWear = 0.0, gearboxUsedCount = count, pendingGridPenalty = w.pendingGridPenalty + pen)
-                "New Gearbox fitted (#$count${if (pen > 0) ", +${pen} grid pen" else ""})"
+                "已更換全新變速箱（第 $count 具${if (pen > 0) "，罰退 $pen 位" else ""}）"
             }
             "BAT" -> {
                 val count = w.batteryUsedCount + 1
                 val pen = if (count > FREE_BATTERY_ALLOCATION) 5 else 0
                 w = w.copy(batteryWear = 0.0, batteryUsedCount = count, pendingGridPenalty = w.pendingGridPenalty + pen)
-                "New Energy Store fitted (#$count${if (pen > 0) ", +${pen} grid pen" else ""})"
+                "已更換全新儲能電池（第 $count 組${if (pen > 0) "，罰退 $pen 位" else ""}）"
             }
-            else -> "Unknown component"
+            else -> "未知零件類型"
         }
         return team.copy(componentWear = w) to msg
     }

@@ -54,11 +54,11 @@ import com.apexai.simcore.track.TrackDefinition
 import com.apexai.simcore.track.TrackRepository
 
 enum class HubTab(val label: String) {
-    CALENDAR("CALENDAR"),
-    DRIVERS("DRIVERS"),
-    RD("R&D LAB"),
-    STANDINGS("STANDINGS"),
-    SETTINGS("SETTINGS")
+    CALENDAR("賽季日程"),
+    DRIVERS("車手青訓"),
+    RD("車輛研發"),
+    STANDINGS("積分名人堂"),
+    SETTINGS("設定存檔")
 }
 
 @Composable
@@ -121,7 +121,7 @@ fun TeamHubScreen(
                         fontSize = 13.sp
                     )
                     Text(
-                        text = "S${career.season} • R${(career.currentRoundIndex + 1).coerceAtMost(career.calendarTrackIds.size)}/${career.calendarTrackIds.size} • CAP \$${"%.1f".format(RdEngine.COST_CAP_MILLIONS - playerTeam.costCapSpentMillions)}M • ATR ${"%.2f".format(playerTeam.atrEfficiency)}x",
+                        text = "第 ${career.season} 季 • 第 ${(career.currentRoundIndex + 1).coerceAtMost(career.calendarTrackIds.size)}/${career.calendarTrackIds.size} 站 • 剩餘預算 \$${"%.1f".format(RdEngine.COST_CAP_MILLIONS - playerTeam.costCapSpentMillions)}M • ATR ${"%.2f".format(playerTeam.atrEfficiency)}x",
                         color = ApexColors.TextSecondary,
                         fontFamily = FontFamily.Monospace,
                         fontSize = 9.sp
@@ -231,46 +231,46 @@ private fun CalendarTab(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             if (seasonDone) {
-                Text("SEASON ${career.season} COMPLETE", color = ApexColors.NeonGreen, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Text("第 ${career.season} 季已圓滿結束", color = ApexColors.NeonGreen, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 val wdc = career.driverStandings().first()
                 val wcc = career.constructorStandings().first()
-                Text("WDC Leader: ${wdc.name} (${wdc.seasonPoints} pts)", color = ApexColors.TextPrimary, fontSize = 12.sp)
-                Text("WCC Leader: ${wcc.name} (${wcc.seasonPoints} pts)", color = ApexColors.Amber, fontSize = 12.sp)
+                Text("車手總冠軍：${wdc.name}（${wdc.seasonPoints} 分）", color = ApexColors.TextPrimary, fontSize = 12.sp)
+                Text("車隊總冠軍：${wcc.name}（${wcc.seasonPoints} 分）", color = ApexColors.Amber, fontSize = 12.sp)
                 if (career.season >= career.nextRegulationResetSeason) {
                     Text(
-                        "MAJOR REGULATION RESET INCOMING NEXT SEASON!",
+                        "下季將進行重大技術規則大改！",
                         color = ApexColors.Crimson,
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.sp
                     )
                 }
                 HubButton(
-                    text = if (isBusy) "ADVANCING..." else "ADVANCE TO SEASON ${career.season + 1}",
+                    text = if (isBusy) "結算推進中..." else "進入第 ${career.season + 1} 季",
                     selected = true,
                     accent = ApexColors.NeonGreen,
                     onClick = { if (!isBusy) onAdvanceSeason() }
                 )
             } else if (currentTrack != null) {
                 Text(
-                    text = "NEXT ROUND  •  R${career.currentRoundIndex + 1}/${career.calendarTrackIds.size}",
+                    text = "下一站  •  第 ${career.currentRoundIndex + 1}/${career.calendarTrackIds.size} 站",
                     color = ApexColors.Cyan,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "${currentTrack.name} (${currentTrack.country})",
+                    text = "${currentTrack.name}（${currentTrack.country}）",
                     color = ApexColors.TextPrimary,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "${currentTrack.style.label}  •  Pit Loss ${"%.1f".format(currentTrack.pitLossSeconds)}s  •  Abrasion ${"%.2f".format(currentTrack.asphaltRoughness)}x  •  Rain ${(currentTrack.rainProbability * 100).toInt()}%  •  ${career.defaultRaceLaps} Laps",
+                    text = "${currentTrack.style.label}  •  進站損失 ${"%.1f".format(currentTrack.pitLossSeconds)}秒  •  磨耗係數 ${"%.2f".format(currentTrack.asphaltRoughness)}x  •  降雨機率 ${(currentTrack.rainProbability * 100).toInt()}%  •  正賽 ${career.defaultRaceLaps} 圈",
                     color = ApexColors.TextSecondary,
                     fontFamily = FontFamily.Monospace,
                     fontSize = 10.sp
                 )
                 Text(
-                    text = "Car Rating ${"%.1f".format(playerTeam.specs.overallRating())}  •  Rivalry ${(playerTeam.rivalryLevel * 100).toInt()}%  •  Next Reg Reset: S${career.nextRegulationResetSeason}",
+                    text = "賽車總評 ${"%.1f".format(playerTeam.specs.overallRating())}  •  隊內張力 ${(playerTeam.rivalryLevel * 100).toInt()}%  •  下次規則大改：第 ${career.nextRegulationResetSeason} 季",
                     color = ApexColors.Amber,
                     fontSize = 10.sp
                 )
@@ -284,13 +284,13 @@ private fun CalendarTab(
                             .background(ApexColors.SurfaceElevated, RoundedCornerShape(8.dp))
                             .padding(8.dp)
                     ) {
-                        Text("QUALIFYING (${q.weather.displayName})", color = ApexColors.NeonGreen, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text("排位賽結果（${q.weather.displayName}）", color = ApexColors.NeonGreen, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                         val p1 = q.entries.first()
-                        Text("Pole: P1 ${p1.driverCode} (${"%.2f".format(p1.bestLapSeconds)}s)", color = ApexColors.TextPrimary, fontFamily = FontFamily.Monospace, fontSize = 10.sp)
+                        Text("桿位：P1 ${p1.driverCode}（${"%.2f".format(p1.bestLapSeconds)}s）", color = ApexColors.TextPrimary, fontFamily = FontFamily.Monospace, fontSize = 10.sp)
                         playerDrvs.forEach { d ->
                             val e = q.entries.firstOrNull { it.driverId == d.id }
                             if (e != null) {
-                                Text("Your Driver ${d.code}: P${e.gridPosition} (${e.knockedOutIn} • ${"%.2f".format(e.bestLapSeconds)}s)", color = ApexColors.Cyan, fontFamily = FontFamily.Monospace, fontSize = 10.sp)
+                                Text("本隊車手 ${d.code}：P${e.gridPosition}（${e.knockedOutIn} • ${"%.2f".format(e.bestLapSeconds)}s）", color = ApexColors.Cyan, fontFamily = FontFamily.Monospace, fontSize = 10.sp)
                             }
                         }
                     }
@@ -299,14 +299,14 @@ private fun CalendarTab(
                 // Action Buttons (>=44dp touch height)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                     HubButton(
-                        text = "Q1/Q2/Q3",
+                        text = "Q1/Q2/Q3 排位",
                         selected = q == null,
                         accent = ApexColors.Amber,
                         onClick = { if (!isBusy) onRunQualifying() },
                         modifier = Modifier.weight(1f)
                     )
                     HubButton(
-                        text = "LIVE RACE",
+                        text = "開始觀賽正賽",
                         selected = true,
                         accent = ApexColors.NeonGreen,
                         onClick = { if (!isBusy) onStartLiveRace() },
@@ -315,14 +315,14 @@ private fun CalendarTab(
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                     HubButton(
-                        text = if (isBusy) "SIMMING..." else "QUICK-SIM WKND",
+                        text = if (isBusy) "模擬運算中..." else "快模擬本週末",
                         selected = false,
                         accent = ApexColors.Cyan,
                         onClick = { if (!isBusy) onSimWeekend() },
                         modifier = Modifier.weight(1f)
                     )
                     HubButton(
-                        text = if (isBusy) "SIMMING..." else "HEADLESS SEASON",
+                        text = if (isBusy) "模擬運算中..." else "極速跑完整季",
                         selected = false,
                         accent = ApexColors.Purple,
                         onClick = { if (!isBusy) onSimSeason() },
@@ -368,14 +368,14 @@ private fun CalendarTab(
                         modifier = Modifier.weight(1f)
                     )
                     Text(
-                        text = trk?.country?.take(3)?.uppercase() ?: "",
+                        text = trk?.country ?: "",
                         color = ApexColors.TextSecondary,
                         fontSize = 9.sp,
                         fontFamily = FontFamily.Monospace
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = if (done) "DONE" else if (isCur) "NEXT" else "${((trk?.rainProbability ?: 0.0) * 100).toInt()}%☂",
+                        text = if (done) "完賽" else if (isCur) "本輪" else "${((trk?.rainProbability ?: 0.0) * 100).toInt()}%☂",
                         color = if (done) ApexColors.NeonGreen else if (isCur) ApexColors.Amber else ApexColors.RainBlue,
                         fontSize = 9.sp,
                         fontFamily = FontFamily.Monospace
@@ -407,7 +407,7 @@ private fun DriversTab(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text("YOUR LINEUP & AI EVOLUTION", color = ApexColors.Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+            Text("本隊陣容與 AI 策略演化", color = ApexColors.Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold)
             for (d in playerDrvs) {
                 val isTarget = d.id == selectedReplaceId
                 Column(
@@ -420,17 +420,17 @@ private fun DriversTab(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-                        Text("${d.code}  ${d.name}  (${d.age}y)", color = ApexColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                        Text("OVR ${"%.1f".format(d.dna.overall())} • ${StrategyGenomePhysics.classifyArchetype(d)}", color = ApexColors.Cyan, fontSize = 9.sp)
+                        Text("${d.code}  ${d.name}（${d.age} 歲）", color = ApexColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                        Text("總評 ${"%.1f".format(d.dna.overall())} • ${StrategyGenomePhysics.classifyArchetype(d)}", color = ApexColors.Cyan, fontSize = 9.sp)
                     }
                     Text(
-                        text = "PACE ${d.dna.pace.toInt()}  SMTH ${d.dna.smoothness.toInt()}  OVT ${d.dna.overtaking.toInt()}  DEF ${d.dna.defending.toInt()}  CON ${d.dna.consistency.toInt()}  WET ${d.dna.wet.toInt()}  FDB ${d.dna.feedback.toInt()}",
+                        text = "速度 ${d.dna.pace.toInt()}  柔順 ${d.dna.smoothness.toInt()}  超車 ${d.dna.overtaking.toInt()}  防守 ${d.dna.defending.toInt()}  穩定 ${d.dna.consistency.toInt()}  雨戰 ${d.dna.wet.toInt()}  反饋 ${d.dna.feedback.toInt()}",
                         color = ApexColors.TextSecondary,
                         fontFamily = FontFamily.Monospace,
                         fontSize = 9.sp
                     )
                     Text(
-                        text = "Ego ${d.personality.ego.toInt()}  Obed ${d.personality.obedience.toInt()}  Aggr ${d.personality.aggression.toInt()}  Risk ${d.personality.risk.toInt()}",
+                        text = "自尊 ${d.personality.ego.toInt()}  服從 ${d.personality.obedience.toInt()}  侵略 ${d.personality.aggression.toInt()}  冒險 ${d.personality.risk.toInt()}",
                         color = ApexColors.Amber,
                         fontFamily = FontFamily.Monospace,
                         fontSize = 9.sp
@@ -467,7 +467,7 @@ private fun DriversTab(
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             item {
-                Text("ACADEMY & FREE AGENTS (TAP TO SIGN)", color = ApexColors.Amber, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Text("青訓學院與自由車手（點選簽約替換黃框席位）", color = ApexColors.Amber, fontSize = 10.sp, fontWeight = FontWeight.Bold)
             }
             items(career.youthAcademy + career.freeAgents, key = { it.id }) { cand ->
                 Row(
@@ -480,20 +480,20 @@ private fun DriversTab(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "${if (cand.isYouthProspect) "[JR]" else "[FA]"} ${cand.name} (${cand.age}y)",
+                            text = "${if (cand.isYouthProspect) "[青訓]" else "[自由]"} ${cand.name}（${cand.age} 歲）",
                             color = ApexColors.TextPrimary,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "OVR ${"%.1f".format(cand.dna.overall())} • Pace ${cand.dna.pace.toInt()} • Wet ${cand.dna.wet.toInt()} • \$${"%.1f".format(cand.salaryMillions)}M",
+                            text = "總評 ${"%.1f".format(cand.dna.overall())} • 速度 ${cand.dna.pace.toInt()} • 雨戰 ${cand.dna.wet.toInt()} • \$${"%.1f".format(cand.salaryMillions)}M",
                             color = ApexColors.TextSecondary,
                             fontFamily = FontFamily.Monospace,
                             fontSize = 9.sp
                         )
                     }
                     HubButton(
-                        text = "SIGN",
+                        text = "簽約",
                         selected = false,
                         accent = ApexColors.Cyan,
                         onClick = { if (selectedReplaceId.isNotEmpty()) onSignDriver(cand.id, selectedReplaceId) }
@@ -526,15 +526,15 @@ private fun RdTab(
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(
-                text = "CAR R&D  •  CEILING ${"%.1f".format(team.conceptCeiling)}  •  WIND TUNNEL ${(team.windTunnelCalibration * 100).toInt()}%  •  ATR ${"%.2f".format(team.atrEfficiency)}x",
+                text = "車輛研發  •  概念上限 ${"%.1f".format(team.conceptCeiling)}  •  風洞準確度 ${(team.windTunnelCalibration * 100).toInt()}%  •  ATR 配額 ${"%.2f".format(team.atrEfficiency)}x",
                 color = ApexColors.Cyan,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold
             )
             val subs = listOf(
-                Triple(RdSubsystem.POWER_UNIT, team.specs.powerUnitRating(), "HP ${team.specs.horsepower.toInt()} / ERS ${team.specs.ersEfficiency.toInt()} / REL ${team.specs.reliability.toInt()}"),
-                Triple(RdSubsystem.AERO, team.specs.aeroRating(), "LS ${team.specs.lowSpeedDownforce.toInt()} / HS ${team.specs.highSpeedDownforce.toInt()} / DRG ${team.specs.dragEfficiency.toInt()}"),
-                Triple(RdSubsystem.CHASSIS, team.specs.chassisRating(), "GRP ${team.specs.mechanicalGrip.toInt()} / TYR ${team.specs.tyrePreservation.toInt()} / WGT ${team.specs.weightOptimization.toInt()}")
+                Triple(RdSubsystem.POWER_UNIT, team.specs.powerUnitRating(), "馬力 ${team.specs.horsepower.toInt()} / 電能 ${team.specs.ersEfficiency.toInt()} / 可靠度 ${team.specs.reliability.toInt()}"),
+                Triple(RdSubsystem.AERO, team.specs.aeroRating(), "低速 ${team.specs.lowSpeedDownforce.toInt()} / 高速 ${team.specs.highSpeedDownforce.toInt()} / 風阻 ${team.specs.dragEfficiency.toInt()}"),
+                Triple(RdSubsystem.CHASSIS, team.specs.chassisRating(), "機械抓地 ${team.specs.mechanicalGrip.toInt()} / 保胎 ${team.specs.tyrePreservation.toInt()} / 車重 ${team.specs.weightOptimization.toInt()}")
             )
             for ((sub, rating, detail) in subs) {
                 Column(
@@ -545,7 +545,7 @@ private fun RdTab(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("${sub.label}  (${"%.1f".format(rating)})", color = ApexColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                        Text("${sub.label}（${"%.1f".format(rating)}）", color = ApexColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                         Text(detail, color = ApexColors.TextSecondary, fontFamily = FontFamily.Monospace, fontSize = 9.sp)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -566,7 +566,7 @@ private fun RdTab(
                 }
             }
             HubButton(
-                text = "CONCEPT REDESIGN (\$18M — RAISE CEILING)",
+                text = "概念重設計（\$18M — 提升性能上限）",
                 selected = false,
                 accent = ApexColors.Purple,
                 onClick = onRedesignConcept,
@@ -584,18 +584,18 @@ private fun RdTab(
                 .padding(10.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Text("COMPONENTS (GRID PEN: +${w.pendingGridPenalty})", color = ApexColors.Amber, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-            ComponentRow("Power Unit (#${w.puUsedCount}/${RdEngine.FREE_PU_ALLOCATION})", w.powerUnitWear.toFloat()) { onReplaceComponent("PU") }
-            ComponentRow("Gearbox (#${w.gearboxUsedCount}/${RdEngine.FREE_GEARBOX_ALLOCATION})", w.gearboxWear.toFloat()) { onReplaceComponent("GBX") }
-            ComponentRow("Battery (#${w.batteryUsedCount}/${RdEngine.FREE_BATTERY_ALLOCATION})", w.batteryWear.toFloat()) { onReplaceComponent("BAT") }
+            Text("零件耗損（累積罰退：+${w.pendingGridPenalty} 位）", color = ApexColors.Amber, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+            ComponentRow("動力單元（#${w.puUsedCount}/${RdEngine.FREE_PU_ALLOCATION}）", w.powerUnitWear.toFloat()) { onReplaceComponent("PU") }
+            ComponentRow("變速箱（#${w.gearboxUsedCount}/${RdEngine.FREE_GEARBOX_ALLOCATION}）", w.gearboxWear.toFloat()) { onReplaceComponent("GBX") }
+            ComponentRow("儲能電池（#${w.batteryUsedCount}/${RdEngine.FREE_BATTERY_ALLOCATION}）", w.batteryWear.toFloat()) { onReplaceComponent("BAT") }
 
             Spacer(Modifier.height(4.dp))
-            Text("RECENT R&D LOG", color = ApexColors.TextMuted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+            Text("近期研發日誌", color = ApexColors.TextMuted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
             LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 items(career.recentRdLog) { line ->
                     Text(
                         text = line,
-                        color = if (line.contains("ERROR") || line.contains("RESET")) ApexColors.Crimson else ApexColors.TextSecondary,
+                        color = if (line.contains("誤差") || line.contains("規則大改")) ApexColors.Crimson else ApexColors.TextSecondary,
                         fontSize = 9.sp,
                         fontFamily = FontFamily.Monospace
                     )
@@ -617,7 +617,7 @@ private fun ComponentRow(label: String, wear: Float, onReplace: () -> Unit) {
                 modifier = Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp))
             )
         }
-        HubButton(text = "NEW", selected = false, accent = ApexColors.Amber, onClick = onReplace)
+        HubButton(text = "更換", selected = false, accent = ApexColors.Amber, onClick = onReplace)
     }
 }
 
@@ -634,7 +634,7 @@ private fun StandingsTab(career: CareerState) {
                 .padding(8.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            item { Text("DRIVER CHAMPIONSHIP (WDC)", color = ApexColors.Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold) }
+            item { Text("車手積分榜 (WDC)", color = ApexColors.Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold) }
             val standings = career.driverStandings()
             items(standings.indices.toList()) { idx ->
                 val d = standings[idx]
@@ -649,7 +649,7 @@ private fun StandingsTab(career: CareerState) {
                     Text("%2d".format(idx + 1), color = ApexColors.TextSecondary, fontFamily = FontFamily.Monospace, fontSize = 10.sp, modifier = Modifier.width(20.dp))
                     Text(d.code, color = ApexColors.parseHex(team?.primaryColorHex ?: "#00E5FF"), fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, fontSize = 10.sp, modifier = Modifier.width(34.dp))
                     Text(d.name, color = ApexColors.TextPrimary, fontSize = 10.sp, modifier = Modifier.weight(1f))
-                    Text("${d.seasonPoints} pts", color = ApexColors.Amber, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 10.sp)
+                    Text("${d.seasonPoints} 分", color = ApexColors.Amber, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 10.sp)
                 }
             }
         }
@@ -665,7 +665,7 @@ private fun StandingsTab(career: CareerState) {
                     .padding(8.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
-                item { Text("CONSTRUCTORS (WCC)", color = ApexColors.Amber, fontSize = 10.sp, fontWeight = FontWeight.Bold) }
+                item { Text("車隊積分榜 (WCC)", color = ApexColors.Amber, fontSize = 10.sp, fontWeight = FontWeight.Bold) }
                 val teams = career.constructorStandings()
                 items(teams.indices.toList()) { idx ->
                     val t = teams[idx]
@@ -679,7 +679,7 @@ private fun StandingsTab(career: CareerState) {
                         Text("%2d".format(idx + 1), color = ApexColors.TextSecondary, fontFamily = FontFamily.Monospace, fontSize = 10.sp, modifier = Modifier.width(20.dp))
                         Text(t.name, color = ApexColors.parseHex(t.primaryColorHex), fontWeight = FontWeight.Bold, fontSize = 10.sp, modifier = Modifier.weight(1f))
                         Text("R${"%.0f".format(t.specs.overallRating())}", color = ApexColors.TextMuted, fontFamily = FontFamily.Monospace, fontSize = 9.sp, modifier = Modifier.width(34.dp))
-                        Text("${t.seasonPoints} pts", color = ApexColors.TextPrimary, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 10.sp)
+                        Text("${t.seasonPoints} 分", color = ApexColors.TextPrimary, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 10.sp)
                     }
                 }
             }
@@ -692,10 +692,10 @@ private fun StandingsTab(career: CareerState) {
                     .padding(8.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
-                item { Text("HALL OF FAME & PAST CHAMPIONS", color = ApexColors.Purple, fontSize = 10.sp, fontWeight = FontWeight.Bold) }
+                item { Text("名人堂與歷屆總冠軍", color = ApexColors.Purple, fontSize = 10.sp, fontWeight = FontWeight.Bold) }
                 items(career.championHistory.reversed()) { ch ->
                     Text(
-                        "S${ch.season}: ${ch.wdcDriverName} / ${ch.wccTeamName}${if (ch.regulationResetOccurred) " [REG]" else ""}",
+                        "第 ${ch.season} 季：${ch.wdcDriverName} / ${ch.wccTeamName}${if (ch.regulationResetOccurred) "［規則大改］" else ""}",
                         color = ApexColors.TextPrimary,
                         fontSize = 9.sp,
                         fontFamily = FontFamily.Monospace
@@ -703,7 +703,7 @@ private fun StandingsTab(career: CareerState) {
                 }
                 items(career.hallOfFame.take(10)) { h ->
                     Text(
-                        "★ ${h.name} (Ret S${h.retiredSeason}): ${h.careerTitles}T ${h.careerWins}W ${h.careerPoints}pts",
+                        "★ ${h.name}（第 ${h.retiredSeason} 季退役）：${h.careerTitles}冠 ${h.careerWins}勝 ${h.careerPoints}分",
                         color = ApexColors.Amber,
                         fontSize = 9.sp,
                         fontFamily = FontFamily.Monospace
@@ -741,9 +741,9 @@ private fun SettingsTab(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text("GAMEPLAY & HARDWARE", color = ApexColors.Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+            Text("遊戲平衡與硬體監控", color = ApexColors.Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold)
             Text(
-                "Principal Impact Multiplier: ${"%.1f".format(career.principalImpactMultiplier)}x (training, R&D & orders)",
+                "領隊光環倍率：${"%.1f".format(career.principalImpactMultiplier)}x（強化訓練、研發與指令增益）",
                 color = ApexColors.TextPrimary,
                 fontSize = 11.sp
             )
@@ -755,7 +755,7 @@ private fun SettingsTab(
                 colors = SliderDefaults.colors(thumbColor = ApexColors.Cyan, activeTrackColor = ApexColors.Cyan)
             )
             Text(
-                "Race Distance: ${career.defaultRaceLaps} laps (12–20)",
+                "正賽圈數：${career.defaultRaceLaps} 圈（範圍 12–20）",
                 color = ApexColors.TextPrimary,
                 fontSize = 11.sp
             )
@@ -767,13 +767,13 @@ private fun SettingsTab(
                 colors = SliderDefaults.colors(thumbColor = ApexColors.Amber, activeTrackColor = ApexColors.Amber)
             )
             Text(
-                "Device Thermal Status: ${thermalTier.label}  •  Particles: ${if (thermalTier.reduceParticles) "REDUCED" else "FULL"}  •  Target: 120Hz",
+                "裝置溫控狀態：${thermalTier.label}  •  特效粒子：${if (thermalTier.reduceParticles) "已降載" else "完整"}  •  更新率目標：120Hz",
                 color = ApexColors.TextSecondary,
                 fontFamily = FontFamily.Monospace,
                 fontSize = 9.sp
             )
             HubButton(
-                text = "START NEW CAREER (RESET)",
+                text = "開始全新生涯（重設存檔）",
                 selected = false,
                 accent = ApexColors.Crimson,
                 onClick = onNewCareer
@@ -791,27 +791,27 @@ private fun SettingsTab(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text("SAVE BACKUP (SAF JSON)", color = ApexColors.NeonGreen, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+            Text("存檔備份（SAF JSON）", color = ApexColors.NeonGreen, fontSize = 10.sp, fontWeight = FontWeight.Bold)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                HubButton(text = "EXPORT SAVE JSON", selected = false, accent = ApexColors.NeonGreen, onClick = onExportSaveJson, modifier = Modifier.weight(1f))
-                HubButton(text = "IMPORT SAVE JSON", selected = false, accent = ApexColors.Cyan, onClick = onImportSaveJson, modifier = Modifier.weight(1f))
+                HubButton(text = "匯出存檔 JSON", selected = false, accent = ApexColors.NeonGreen, onClick = onExportSaveJson, modifier = Modifier.weight(1f))
+                HubButton(text = "匯入存檔 JSON", selected = false, accent = ApexColors.Cyan, onClick = onImportSaveJson, modifier = Modifier.weight(1f))
             }
-            Text("Tip: Export your save JSON before upgrading ephemeral-signed APK builds.", color = ApexColors.Amber, fontSize = 9.sp)
+            Text("提示：若使用臨時簽章版本，升級 APK 前請先匯出存檔 JSON 備份。", color = ApexColors.Amber, fontSize = 9.sp)
 
             Spacer(Modifier.height(4.dp))
             Text(
-                "NAMING PACKS (ACTIVE: ${activeNamingPack?.displayName ?: "Original Default"})",
+                "名稱覆寫包（目前：${activeNamingPack?.displayName ?: "原創預設"}）",
                 color = ApexColors.Purple,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold
             )
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-                HubButton(text = "APPLY REAL-STYLE", selected = activeNamingPack?.packId == "real_style_v1", accent = ApexColors.Purple, onClick = onApplyBundledRealStylePack, modifier = Modifier.weight(1f))
-                HubButton(text = "DEFAULT NAMES", selected = activeNamingPack == null, accent = ApexColors.TextSecondary, onClick = onResetDefaultNames, modifier = Modifier.weight(1f))
+                HubButton(text = "套用真實風格", selected = activeNamingPack?.packId == "real_style_v1", accent = ApexColors.Purple, onClick = onApplyBundledRealStylePack, modifier = Modifier.weight(1f))
+                HubButton(text = "恢復原創預設", selected = activeNamingPack == null, accent = ApexColors.TextSecondary, onClick = onResetDefaultNames, modifier = Modifier.weight(1f))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-                HubButton(text = "IMPORT PACK JSON", selected = false, accent = ApexColors.Cyan, onClick = onImportNamingPackJson, modifier = Modifier.weight(1f))
-                HubButton(text = "EXPORT TEMPLATE", selected = false, accent = ApexColors.Amber, onClick = onExportNamingPackJson, modifier = Modifier.weight(1f))
+                HubButton(text = "匯入名稱包", selected = false, accent = ApexColors.Cyan, onClick = onImportNamingPackJson, modifier = Modifier.weight(1f))
+                HubButton(text = "匯出編輯範本", selected = false, accent = ApexColors.Amber, onClick = onExportNamingPackJson, modifier = Modifier.weight(1f))
             }
         }
     }

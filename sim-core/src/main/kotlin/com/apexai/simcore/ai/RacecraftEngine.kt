@@ -188,7 +188,7 @@ class RacecraftEngine(
                     if (gapM in 0.0..45.0) {
                         if (obeyChance < 0.45 && engine.rng.nextDouble() > obeyChance) {
                             car.orderDisobeyed = true
-                            engine.logEvent(car.lap, "${car.driver.code} REFUSES team order to let ${mate.driver.code} through!", "WARN")
+                            engine.logEvent(car.lap, "${car.driver.code} 拒絕執行讓車指令，未禮讓 ${mate.driver.code}！", "WARN")
                             val prev = rivalryDeltas[car.team.id] ?: 0.0
                             rivalryDeltas[car.team.id] = (prev + 0.12).coerceAtMost(0.6)
                         } else {
@@ -235,10 +235,10 @@ class RacecraftEngine(
             // Double DNF or severe crash (elevated risk during high teammate rivalry)
             roll < (if (isTeammate && attacker.team.rivalryLevel > 0.55) 0.18 else 0.07) -> {
                 if (isTeammate) {
-                    engine.logEvent(attacker.lap, "TEAMMATE CLASH! ${attacker.driver.code} & ${defender.driver.code} collide!", "INCIDENT")
-                    engine.triggerDnf(attacker, "Teammate Collision", deploySc = true)
+                    engine.logEvent(attacker.lap, "隊友互撞！${attacker.driver.code} 與 ${defender.driver.code} 發生擦撞！", "INCIDENT")
+                    engine.triggerDnf(attacker, "隊友互撞退賽", deploySc = true)
                     if (engine.rng.nextBoolean(0.65)) {
-                        engine.triggerDnf(defender, "Teammate Collision", deploySc = false)
+                        engine.triggerDnf(defender, "隊友互撞退賽", deploySc = false)
                     } else {
                         defender.frontWingDamage = (defender.frontWingDamage + 0.55).coerceAtMost(1.0)
                         defender.wingDamageEvents++
@@ -246,10 +246,10 @@ class RacecraftEngine(
                     val prev = rivalryDeltas[attacker.team.id] ?: 0.0
                     rivalryDeltas[attacker.team.id] = (prev + 0.25).coerceAtMost(0.8)
                 } else {
-                    engine.triggerDnf(attacker, "Collision Damage", deploySc = true)
+                    engine.triggerDnf(attacker, "碰撞受損退賽", deploySc = true)
                     defender.frontWingDamage = (defender.frontWingDamage + 0.45).coerceAtMost(1.0)
                     defender.wingDamageEvents++
-                    engine.addPenalty(attacker, 10, "Causing Collision")
+                    engine.addPenalty(attacker, 10, "引發碰撞")
                 }
             }
             // Front wing damage requiring pit repair
@@ -258,9 +258,9 @@ class RacecraftEngine(
                 attacker.wingDamageEvents++
                 attacker.v *= 0.78
                 defender.v *= 0.88
-                engine.logEvent(attacker.lap, "Contact: ${attacker.driver.code} vs ${defender.driver.code} (front wing damage)", "INCIDENT")
+                engine.logEvent(attacker.lap, "發生擦撞：${attacker.driver.code} 對 ${defender.driver.code}（前翼受損）", "INCIDENT")
                 if (engine.rng.nextBoolean(0.55)) {
-                    engine.addPenalty(attacker, 5, "Causing Collision")
+                    engine.addPenalty(attacker, 5, "引發碰撞")
                 }
             }
             // Minor wheel bang + possible +5s penalty
@@ -268,7 +268,7 @@ class RacecraftEngine(
                 attacker.v *= 0.88
                 defender.v *= 0.90
                 if (engine.rng.nextBoolean(0.32)) {
-                    engine.addPenalty(attacker, 5, "Forcing Off Track")
+                    engine.addPenalty(attacker, 5, "逼出賽道")
                 }
             }
         }

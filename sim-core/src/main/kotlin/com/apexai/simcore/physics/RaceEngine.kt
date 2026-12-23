@@ -157,7 +157,7 @@ class RaceEngine(
 
         // Log initial weather
         if (weather.currentCondition != WeatherCondition.DRY) {
-            logEvent(1, "Wet start declared: ${weather.currentCondition.displayName}", "WEATHER")
+            logEvent(1, "宣告濕地起跑：${weather.currentCondition.displayName}", "WEATHER")
         }
     }
 
@@ -224,7 +224,7 @@ class RaceEngine(
         val leaderProgressLap = cars[orderIndices[0]].lap.toDouble()
         weather.step(dt, leaderProgressLap, activeCount)
         if (weather.currentCondition != prevCond) {
-            logEvent(leaderLap, "Weather changed to ${weather.currentCondition.displayName}", "WEATHER")
+            logEvent(leaderLap, "天氣轉變為：${weather.currentCondition.displayName}", "WEATHER")
         }
 
         // Update flag status timers
@@ -232,7 +232,7 @@ class RaceEngine(
             flagTimerRemaining -= dt
             if (flagTimerRemaining <= 0.0) {
                 if (flagStatus == FlagStatus.SC || flagStatus == FlagStatus.VSC) {
-                    logEvent(leaderLap, "${flagStatus.name} ending — Green Flag!", "INFO")
+                    logEvent(leaderLap, "${flagStatus.name} 退場 — 恢復綠旗！", "INFO")
                 }
                 flagStatus = FlagStatus.GREEN
                 flagTimerRemaining = 0.0
@@ -592,7 +592,7 @@ class RaceEngine(
         c.requestedCompound = newComp
         logEvent(
             c.lap,
-            "${c.driver.code} pits for ${newComp.shortCode}${if (wingRepair > 0) " + Wing" else ""}",
+            "${c.driver.code} 進站換裝 ${newComp.shortCode}${if (wingRepair > 0) " + 更換前翼" else ""}",
             "STRATEGY"
         )
     }
@@ -855,7 +855,7 @@ class RaceEngine(
             val rel = c.effectiveSpecs.reliability.coerceIn(35.0, 110.0)
             val failProb = ((100.0 - rel) / 100.0).coerceAtLeast(0.02) * 0.028
             if (rng.nextDouble() < failProb) {
-                triggerDnf(c, "Power Unit Failure", deploySc = true)
+                triggerDnf(c, "動力單元故障", deploySc = true)
             }
         }
     }
@@ -867,7 +867,7 @@ class RaceEngine(
         c.v = 0.0
         c.drsActive = false
         c.incidents++
-        logEvent(c.lap, "DNF: ${c.driver.code} ($reason)", "INCIDENT")
+        logEvent(c.lap, "退賽：${c.driver.code}（$reason）", "INCIDENT")
         if (deploySc && leaderLap < config.totalLaps - 1 && flagStatus == FlagStatus.GREEN) {
             if (rng.nextBoolean(0.45)) {
                 deploySafetyCar(durationSeconds = rng.nextDouble(28.0, 44.0))
@@ -882,7 +882,7 @@ class RaceEngine(
         flagStatus = FlagStatus.SC
         flagTimerRemaining = durationSeconds
         safetyCarDeployments++
-        logEvent(leaderLap, "SAFETY CAR deployed!", "WARN")
+        logEvent(leaderLap, "安全車 (SC) 出動！", "WARN")
     }
 
     fun deployVsc(durationSeconds: Double = 22.0) {
@@ -890,13 +890,13 @@ class RaceEngine(
         flagStatus = FlagStatus.VSC
         flagTimerRemaining = durationSeconds
         vscDeployments++
-        logEvent(leaderLap, "VIRTUAL SAFETY CAR deployed", "WARN")
+        logEvent(leaderLap, "虛擬安全車 (VSC) 出動", "WARN")
     }
 
     fun addPenalty(c: CarSimState, seconds: Int, reason: String) {
         c.penaltiesSeconds += seconds
         c.penaltyReasons.add("+${seconds}s $reason")
-        logEvent(c.lap, "PENALTY: ${c.driver.code} +${seconds}s ($reason)", "WARN")
+        logEvent(c.lap, "罰秒：${c.driver.code} +${seconds}秒（$reason）", "WARN")
     }
 
     fun logEvent(lap: Int, message: String, severity: String = "INFO") {
@@ -991,7 +991,7 @@ class RaceEngine(
             wetExempt[i] = exempt
             if (!exempt && c.status == CarStatus.FINISHED && c.distinctDryCompoundsUsed() < 2) {
                 violatedRule[i] = true
-                addPenalty(c, 20, "2-Compound Rule")
+                addPenalty(c, 20, "強制雙乾胎違規")
             }
             adjustedTimes[i] = c.finishTimeSeconds + c.penaltiesSeconds.toDouble()
         }

@@ -114,7 +114,7 @@ fun RaceScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     ChipButton(
-                        text = if (towerExpanded) "HIDE" else "POS",
+                        text = if (towerExpanded) "收合" else "名次",
                         selected = towerExpanded,
                         onClick = { towerExpanded = !towerExpanded }
                     )
@@ -127,7 +127,7 @@ fun RaceScreen(
                             maxLines = 1
                         )
                         Text(
-                            text = "LAP ${hud.currentLap}/${hud.totalLaps}  •  ${hud.weatherCondition.displayName} ${(hud.trackWetness * 100).toInt()}%  •  ${hud.trackTempC.toInt()}°C",
+                            text = "第 ${hud.currentLap}/${hud.totalLaps} 圈  •  ${hud.weatherCondition.displayName} ${(hud.trackWetness * 100).toInt()}%  •  ${hud.trackTempC.toInt()}°C",
                             color = if (hud.trackWetness > 0.15) ApexColors.RainBlue else ApexColors.TextSecondary,
                             fontFamily = FontFamily.Monospace,
                             fontSize = 9.sp
@@ -160,19 +160,19 @@ fun RaceScreen(
                     }
                     if (!hud.finished) {
                         ChipButton(
-                            text = "SKIP",
+                            text = "極速完賽",
                             selected = false,
                             accent = ApexColors.Crimson,
                             onClick = { controller.headlessFinishRace() }
                         )
                     }
                     ChipButton(
-                        text = if (followCamera) "CAM:CAR" else "CAM:ALL",
+                        text = if (followCamera) "視角:跟隨" else "視角:全場",
                         selected = followCamera,
                         onClick = { followCamera = !followCamera }
                     )
                     ChipButton(
-                        text = "TLM",
+                        text = "遙測",
                         selected = drawerOpen,
                         accent = ApexColors.Cyan,
                         onClick = { drawerOpen = !drawerOpen }
@@ -201,7 +201,7 @@ fun RaceScreen(
                         )
                     }
                     ChipButton(
-                        text = if (hud.finished) "DONE" else "HUB",
+                        text = if (hud.finished) "返回結算" else "車隊",
                         selected = hud.finished,
                         accent = ApexColors.NeonGreen,
                         onClick = onExitToHub
@@ -230,9 +230,9 @@ fun RaceScreen(
                     items(hud.rows, key = { it.driverId }) { row ->
                         val isSel = row.driverId == selectedDriverId
                         val gapTxt = when {
-                            row.status == CarStatus.DNF -> "OUT"
-                            row.inPitLane -> "PIT"
-                            row.position == 1 -> "LEAD"
+                            row.status == CarStatus.DNF -> "退賽"
+                            row.inPitLane -> "進站"
+                            row.position == 1 -> "領先"
                             else -> "+%.1f".format(row.gapSeconds)
                         }
                         Row(
@@ -328,13 +328,13 @@ fun RaceScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "${activePlayerRow.driverCode} ADV: ${advisor.title}",
+                        text = "${activePlayerRow.driverCode} 副官：${advisor.title}",
                         color = if (advisor.urgency >= 3) ApexColors.Amber else ApexColors.Cyan,
                         fontWeight = FontWeight.Bold,
                         fontSize = 10.sp
                     )
                     Text(
-                        text = "TAP TO APPLY",
+                        text = "點擊採納",
                         color = ApexColors.NeonGreen,
                         fontSize = 9.sp,
                         fontWeight = FontWeight.Bold
@@ -355,7 +355,7 @@ fun RaceScreen(
                 ) {
                     for (comp in TyreCompound.entries) {
                         ChipButton(
-                            text = "PIT ${comp.shortCode}",
+                            text = "換裝 ${comp.shortCode}",
                             selected = false,
                             accent = ApexColors.tyreColor(comp),
                             onClick = {
@@ -365,7 +365,7 @@ fun RaceScreen(
                         )
                     }
                     ChipButton(
-                        text = "X",
+                        text = "取消",
                         selected = false,
                         accent = ApexColors.TextMuted,
                         onClick = { pitPickerOpen = false }
@@ -401,7 +401,7 @@ fun RaceScreen(
                     Box(Modifier.width(1.dp).height(26.dp).background(ApexColors.Border))
                     // High-leverage Principal Commands
                     ChipButton(
-                        text = "OVERDRIVE",
+                        text = "全力推進",
                         selected = activePlayerRow.pushMode == PushMode.OVERDRIVE,
                         accent = ApexColors.Crimson,
                         onClick = {
@@ -410,7 +410,7 @@ fun RaceScreen(
                         }
                     )
                     ChipButton(
-                        text = "TYRE SAVE",
+                        text = "神級保胎",
                         selected = activePlayerRow.pushMode == PushMode.SUPER_SAVE,
                         accent = ApexColors.NeonGreen,
                         onClick = {
@@ -419,13 +419,13 @@ fun RaceScreen(
                         }
                     )
                     ChipButton(
-                        text = if (activePlayerRow.pitRequested) "BOXING" else "UNDERCUT",
+                        text = if (activePlayerRow.pitRequested) "進站中" else "立即進站",
                         selected = activePlayerRow.pitRequested,
                         accent = ApexColors.Amber,
                         onClick = { pitPickerOpen = !pitPickerOpen }
                     )
                     ChipButton(
-                        text = "TOW",
+                        text = "尾流牽引",
                         selected = activePlayerRow.teamOrder == TeamOrderType.SLIPSTREAM_TOW,
                         accent = ApexColors.Cyan,
                         onClick = {
@@ -434,7 +434,7 @@ fun RaceScreen(
                         }
                     )
                     ChipButton(
-                        text = "HOLD",
+                        text = "壓車掩護",
                         selected = activePlayerRow.teamOrder == TeamOrderType.HOLD_UP_RIVALS,
                         accent = ApexColors.Amber,
                         onClick = {
@@ -443,7 +443,7 @@ fun RaceScreen(
                         }
                     )
                     ChipButton(
-                        text = "SWAP",
+                        text = "讓車指令",
                         selected = activePlayerRow.teamOrder == TeamOrderType.SWAP_POSITIONS,
                         accent = ApexColors.Purple,
                         onClick = {
@@ -452,7 +452,7 @@ fun RaceScreen(
                         }
                     )
                     ChipButton(
-                        text = if (activePlayerRow.autoStrategyEnabled) "AUTO:ON" else "AUTO:OFF",
+                        text = if (activePlayerRow.autoStrategyEnabled) "託管:開" else "託管:關",
                         selected = activePlayerRow.autoStrategyEnabled,
                         accent = ApexColors.NeonGreen,
                         onClick = { controller.setAutoStrategy(activePlayerRow.driverId, !activePlayerRow.autoStrategyEnabled) }
@@ -492,16 +492,16 @@ fun RaceScreen(
                     horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Column {
-                        Text("CHECKERED FLAG", color = ApexColors.NeonGreen, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                        Text("揮動方格旗・完賽", color = ApexColors.NeonGreen, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                         Text(
-                            text = "P1 ${winner?.driverName ?: ""} (${winner?.teamShort ?: ""})",
+                            text = "冠軍 ${winner?.driverName ?: ""}（${winner?.teamShort ?: ""}）",
                             color = ApexColors.TextPrimary,
                             fontWeight = FontWeight.Bold,
                             fontSize = 16.sp
                         )
                         if (hud.fastestLapCode != null) {
                             Text(
-                                text = "Fastest Lap: ${hud.fastestLapCode} (${"%.2f".format(hud.fastestLapSeconds)}s)",
+                                text = "最快單圈：${hud.fastestLapCode}（${"%.2f".format(hud.fastestLapSeconds)}s）",
                                 color = ApexColors.Purple,
                                 fontFamily = FontFamily.Monospace,
                                 fontSize = 11.sp
@@ -509,7 +509,7 @@ fun RaceScreen(
                         }
                     }
                     ChipButton(
-                        text = "CONTINUE",
+                        text = "繼續",
                         selected = true,
                         accent = ApexColors.NeonGreen,
                         onClick = onExitToHub

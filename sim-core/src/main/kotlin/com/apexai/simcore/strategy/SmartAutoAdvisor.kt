@@ -40,8 +40,8 @@ object SmartAutoAdvisor {
         if (car.frontWingDamage >= 0.30) {
             val comp = bestDryOrWetCompound(wet, forecast1, car.compound, remaining)
             return AdvisorRecommendation(
-                title = "BOX: Wing Repair + ${comp.shortCode}",
-                reason = "Front wing damaged (${(car.frontWingDamage * 100).toInt()}%) — losing heavy corner speed",
+                title = "進站：更換前翼 + ${comp.shortCode}",
+                reason = "前翼受損 ${(car.frontWingDamage * 100).toInt()}%，過彎速度嚴重流失",
                 urgency = URGENCY_CRITICAL,
                 suggestedPitCompound = comp
             )
@@ -51,16 +51,16 @@ object SmartAutoAdvisor {
         if (!car.compound.isWetTyre && wet >= 0.25) {
             val target = if (wet >= 0.60 || forecast1 == WeatherCondition.HEAVY_RAIN) TyreCompound.WET else TyreCompound.INTER
             return AdvisorRecommendation(
-                title = "BOX: Fit ${target.shortCode}",
-                reason = "Track wetness ${(wet * 100).toInt()}% — slicks aquaplaning",
+                title = "進站：換裝 ${target.shortCode}",
+                reason = "賽道濕度 ${(wet * 100).toInt()}%，乾胎出現嚴重水漂打滑",
                 urgency = URGENCY_CRITICAL,
                 suggestedPitCompound = target
             )
         }
         if (car.compound == TyreCompound.INTER && wet >= 0.68 && forecast1 == WeatherCondition.HEAVY_RAIN) {
             return AdvisorRecommendation(
-                title = "BOX: Full WET",
-                reason = "Heavy rain intensifying (${(wet * 100).toInt()}% wet)",
+                title = "進站：換裝全雨胎 W",
+                reason = "雨勢加劇（濕度 ${(wet * 100).toInt()}%）",
                 urgency = URGENCY_HIGH,
                 suggestedPitCompound = TyreCompound.WET
             )
@@ -68,8 +68,8 @@ object SmartAutoAdvisor {
         if (car.compound.isWetTyre && wet <= 0.14 && forecast1 == WeatherCondition.DRY) {
             val target = pickDryCompound(car.compound, remaining)
             return AdvisorRecommendation(
-                title = "BOX: Switch to ${target.shortCode}",
-                reason = "Track drying (${(wet * 100).toInt()}% wet) — wet tyres overheating",
+                title = "進站：換回乾胎 ${target.shortCode}",
+                reason = "賽道轉乾（濕度 ${(wet * 100).toInt()}%），雨胎快速過熱退化",
                 urgency = URGENCY_CRITICAL,
                 suggestedPitCompound = target
             )
@@ -78,8 +78,8 @@ object SmartAutoAdvisor {
         // 3. Proactive rain warning (pre-cliff or incoming shower)
         if (!car.compound.isWetTyre && wet < 0.25 && (forecast1 == WeatherCondition.HEAVY_RAIN || forecast1 == WeatherCondition.LIGHT_RAIN) && remaining >= 3) {
             return AdvisorRecommendation(
-                title = "Rain Incoming (${forecast1.displayName})",
-                reason = "Hold stop 1 lap or prepare ${if (forecast1 == WeatherCondition.HEAVY_RAIN) "WET" else "INTER"}",
+                title = "即將降雨（${forecast1.displayName}）",
+                reason = "建議延後 1 圈或準備 ${if (forecast1 == WeatherCondition.HEAVY_RAIN) "全雨胎 W" else "半雨胎 I"}",
                 urgency = URGENCY_MEDIUM,
                 suggestedPitCompound = if (forecast1 == WeatherCondition.HEAVY_RAIN) TyreCompound.WET else TyreCompound.INTER
             )
@@ -90,8 +90,8 @@ object SmartAutoAdvisor {
         if (cliffDelta >= 0.06 && remaining >= 2) {
             val target = bestDryOrWetCompound(wet, forecast2, car.compound, remaining)
             return AdvisorRecommendation(
-                title = "BOX: Tyre Cliff (${target.shortCode})",
-                reason = "${car.compound.shortCode} wear ${(car.tyreWear * 100).toInt()}% past cliff threshold",
+                title = "進站：輪胎懸崖 (${target.shortCode})",
+                reason = "${car.compound.shortCode} 胎磨耗 ${(car.tyreWear * 100).toInt()}%，已跌破性能懸崖",
                 urgency = URGENCY_HIGH,
                 suggestedPitCompound = target
             )
@@ -105,8 +105,8 @@ object SmartAutoAdvisor {
         ) {
             val target = bestDryOrWetCompound(wet, forecast1, car.compound, remaining)
             return AdvisorRecommendation(
-                title = "BOX: Cheap ${engine.flagStatus.name} Stop",
-                reason = "Save pit loss under ${engine.flagStatus.name} — fit ${target.shortCode}",
+                title = "進站：趁 ${engine.flagStatus.name} 低損耗進站",
+                reason = "${engine.flagStatus.name} 期間可大幅節省進站時間損失，換裝 ${target.shortCode}",
                 urgency = URGENCY_HIGH,
                 suggestedPitCompound = target
             )
@@ -116,8 +116,8 @@ object SmartAutoAdvisor {
         if (needSecondDry && remaining <= 3) {
             val target = pickDryCompound(car.compound, remaining)
             return AdvisorRecommendation(
-                title = "BOX: Mandatory ${target.shortCode}",
-                reason = "Dry race rule requires 2nd dry compound (+20s penalty otherwise)",
+                title = "進站：強制雙乾胎 (${target.shortCode})",
+                reason = "乾地賽須使用兩種乾胎配方，否則賽後罰加 20 秒",
                 urgency = if (remaining <= 2) URGENCY_CRITICAL else URGENCY_HIGH,
                 suggestedPitCompound = target
             )
@@ -127,8 +127,8 @@ object SmartAutoAdvisor {
         if (car.lap >= car.plannedPitLap && remaining >= 2 && (needSecondDry || car.tyreWear >= 0.44)) {
             val target = bestDryOrWetCompound(wet, forecast1, car.compound, remaining)
             return AdvisorRecommendation(
-                title = "Undercut Window: ${target.shortCode}",
-                reason = "Optimal pit lap reached (${(car.tyreWear * 100).toInt()}% wear)",
+                title = "建議進站視窗：${target.shortCode}",
+                reason = "已達最佳進站圈數（磨耗 ${(car.tyreWear * 100).toInt()}%）",
                 urgency = URGENCY_MEDIUM,
                 suggestedPitCompound = target
             )
@@ -137,8 +137,8 @@ object SmartAutoAdvisor {
         // 8. Push / Tyre Save pace advice
         if (car.tyreTempC > car.compound.optimalTempC + car.compound.tempWindowHalfWidthC + 4.0) {
             return AdvisorRecommendation(
-                title = "Order: Tyre Save",
-                reason = "Tyres running hot (${car.tyreTempC.toInt()}°C) — cool them to preserve grip",
+                title = "指令：降溫保胎",
+                reason = "胎溫偏高（${car.tyreTempC.toInt()}°C），建議降速保護抓地力",
                 urgency = URGENCY_MEDIUM,
                 suggestedPushMode = PushMode.CONSERVE
             )
@@ -146,8 +146,8 @@ object SmartAutoAdvisor {
 
         if (remaining <= 3 && car.tyreWear < 0.48 && engine.flagStatus == FlagStatus.GREEN && car.pushMode != PushMode.OVERDRIVE) {
             return AdvisorRecommendation(
-                title = "Order: Overdrive",
-                reason = "Final stint tyres healthy (${(car.tyreWear * 100).toInt()}% wear) — attack!",
+                title = "指令：全力推進",
+                reason = "尾聲輪胎狀態良好（磨耗 ${(car.tyreWear * 100).toInt()}%），全力衝刺！",
                 urgency = URGENCY_INFO,
                 suggestedPushMode = PushMode.OVERDRIVE
             )
