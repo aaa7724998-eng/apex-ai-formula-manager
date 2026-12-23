@@ -331,6 +331,15 @@ class RaceEngine(
             val exitOpt = computeIdealExitThrottle(dna.smoothness, dna.pace)
             val liftOpt = computeIdealLiftAndCoast(dna.smoothness, roughness)
 
+            // Continuous driving-style synergy: drivers uncalibrated from their DNA sweet spot
+            // lose braking/corner/exit rhythm (up to ~2.4%), unlocking real lap time as their genome evolves.
+            val brakeDiff = gBrake - brakeOpt
+            val apexDiff = gApex - apexOpt
+            val exitDiff = gExit - exitOpt
+            val liftDiff = gLift - liftOpt
+            val styleMismatchSq = brakeDiff * brakeDiff + apexDiff * apexDiff + exitDiff * exitDiff + liftDiff * liftDiff
+            val styleRhythmFactor = (1.0 - styleMismatchSq * 0.075).coerceIn(0.92, 1.0)
+
             val wingDamagePenalty = 1.0 - c.frontWingDamage * 0.14
             val dirtyAirGrip = 1.0 - c.dirtyAirFactor * 0.135
             val pushPace = if (c.team.isPlayerTeam) {
@@ -345,7 +354,7 @@ class RaceEngine(
             // Cutting apex widens effective turn radius slightly (+corner speed) if within driver control
             val effectiveKappa = absK * (1.0 - (gApex - 0.5) * 0.13 * cornerStrength)
             val apexExcess = (gApex - apexOpt).coerceAtLeast(0.0)
-            val apexOverdriveLoss = apexExcess * apexExcess * 0.12
+            val apexOverdriveLoss = apexExcess * apexExcess * 0.14
 
             // Wet surface baseline grip reduction even with right tyres
             val wetBaseGrip = 1.0 - localWet * 0.22
@@ -358,6 +367,7 @@ class RaceEngine(
                     wingDamagePenalty *
                     wetBaseGrip *
                     driverWetSkill *
+                    styleRhythmFactor *
                     (1.0 - apexOverdriveLoss)
                 ).coerceIn(11.0, 56.0)
 
@@ -372,11 +382,11 @@ class RaceEngine(
             // Brake point offset controls lookahead aggressiveness
             val brakeDecelBase = (27.0 + tyreGrip * 14.0) * (0.86 + (gBrake * 0.24)) * wetBaseGrip
             val brakeExcess = (gBrake - brakeOpt).coerceAtLeast(0.0)
-            val lockupDrag = if (absK > 0.008) brakeExcess * brakeExcess * 3.8 else 0.0
+            val lockupDrag = if (absK > 0.008) brakeExcess * brakeExcess * 4.2 else 0.0
             val lookaheadEffDecel = (brakeDecelBase - lockupDrag).coerceAtLeast(16.0)
 
-            for (stepAhead in 1..14) {
-                val dist = stepAhead * 18.0
+            for (stepAhead in 1..10) {
+                val dist = stepAhead * 24.0
                 val ak = abs(trackLut.curvatureAt(c.s + dist))
                 if (ak > 0.0025) {
                     val latLim = maxLatAccel * (if (ak > 0.015) 0.94 else 1.03)
@@ -387,9 +397,9 @@ class RaceEngine(
             }
 
             // Lift-and-coast trims peak straight-line speed slightly while saving fuel/tyres
-            val liftCoastSpeedFactor = 1.0 - gLift * 0.042
-            val liftMismatch = abs(gLift - liftOpt) * 0.018
-            targetSpeed *= (driverPaceSkill * pushPace * (1.0 - liftMismatch)).coerceIn(0.75, 1.15)
+            val liftCoastSpeedFactor = 1.0 - gLift * 0.022
+            val liftMismatch = abs(liftDiff) * 0.028
+            targetSpeed *= (driverPaceSkill * pushPace * styleRhythmFactor * (1.0 - liftMismatch)).coerceIn(0.75, 1.15)
 
             // Respect SC / VSC speed caps
             when (flagStatus) {
@@ -1148,20 +1158,30 @@ class RaceEngine(
                 return (rawLap * (1.0 + lapRng.nextGaussian() * sigma)).coerceAtLeast(42.0)
             }
 
+            // Compute each driver's real 60Hz physics flying lap once for accuracy & fast headless speed
+            val basePhysicsLap = drivers.associate { drv ->
+                drv.id to simFlyingLap(drv, 1001L)
+            }
+            fun sessionLap(drv: Driver, trackEvoGain: Double, salt: Long): Double {
+                val r = rng.fork(drv.id.hashCode().toLong() xor salt)
+                val sigma = 0.0042 * (1.15 - drv.dna.consistency / 120.0)
+                return ((basePhysicsLap[drv.id] ?: 120.0) * trackEvoGain * (1.0 + r.nextGaussian() * sigma)).coerceAtLeast(42.0)
+            }
+
             // Q1: all 20 drivers, bottom 5 eliminated (16-20)
-            val q1Times = drivers.associate { it.id to simFlyingLap(it, 1001L) }
+            val q1Times = drivers.associate { it.id to sessionLap(it, 1.000, 1101L) }
             val q1Order = drivers.sortedBy { q1Times[it.id] ?: 999.0 }
             val q1Elim = q1Order.drop(15)
             val q2Field = q1Order.take(15)
 
-            // Q2: 15 drivers, bottom 5 eliminated (11-15)
-            val q2Times = q2Field.associate { it.id to simFlyingLap(it, 2002L) }
+            // Q2: 15 drivers (rubbered-in track ~0.25% faster), bottom 5 eliminated (11-15)
+            val q2Times = q2Field.associate { it.id to sessionLap(it, 0.9975, 2202L) }
             val q2Order = q2Field.sortedBy { q2Times[it.id] ?: 999.0 }
             val q2Elim = q2Order.drop(10)
             val q3Field = q2Order.take(10)
 
-            // Q3: top 10 shootout
-            val q3Times = q3Field.associate { it.id to simFlyingLap(it, 3003L) }
+            // Q3: top 10 shootout (~0.45% faster peak grip)
+            val q3Times = q3Field.associate { it.id to sessionLap(it, 0.9955, 3303L) }
             val q3Order = q3Field.sortedBy { q3Times[it.id] ?: 999.0 }
 
             val entries = mutableListOf<QualifyingEntry>()
