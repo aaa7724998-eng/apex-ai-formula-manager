@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Racing apex chevron -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M24,72 L54,28 L84,72 L71,72 L54,46 L37,72 Z" />
+    <!-- Telemetry speed bar -->
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M42,68 L54,52 L66,68 Z" />
+    <path
+        android:fillColor="#FF3B5C"
+        android:pathData="M28,76 L80,76 L76,81 L32,81 Z" />
+</vector>

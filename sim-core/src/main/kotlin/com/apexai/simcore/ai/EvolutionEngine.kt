@@ -93,9 +93,11 @@ object EvolutionEngine {
             )
 
             // Update personal best and compute reward-delta vs previous race
-            val prevReward = drv.genomeHistory.lastOrNull()?.reward ?: Double.NEGATIVE_INFINITY
-            val improvedOverPrev = prevReward.isFinite() && reward > prevReward
-            val regressedOverPrev = prevReward.isFinite() && reward < prevReward
+            val prevReward = drv.genomeHistory.lastOrNull()?.reward ?: -1000.0
+            val hasPrev = prevReward > -999.0
+            val improvedOverPrev = hasPrev && reward > prevReward
+            val regressedOverPrev = hasPrev && reward < prevReward
+            val hasBest = drv.bestReward > -999.0
             val improvedBest = reward > drv.bestReward
             val newBestReward = if (improvedBest) reward else drv.bestReward
             val newBestGenome = if (improvedBest) drv.genome else drv.bestGenome
@@ -124,7 +126,7 @@ object EvolutionEngine {
                 // 2) Personal best anchor if current race regressed
                 // 3) Mistake suppression (reduce aggressive dimensions after mistakes/incidents)
                 var grad = (prior[d] - cur[d]) * 0.90f
-                if (!improvedBest && drv.bestReward.isFinite()) {
+                if (!improvedBest && hasBest) {
                     grad += (bestArr[d] - cur[d]) * bestPull
                 }
                 if (res.mistakes > 0 && (d == 0 || d == 1 || d == 2)) {

@@ -33,7 +33,7 @@ class ControlGroupEvolutionTest {
             d.copy(
                 genome = StrategyGenome.baseline(),
                 bestGenome = StrategyGenome.baseline(),
-                bestReward = Double.NEGATIVE_INFINITY,
+                bestReward = -1000.0,
                 evolutionMomentum = List(StrategyGenome.DIMENSIONS) { 0f },
                 trainingFocus = focuses[idx % focuses.size],
                 genomeHistory = emptyList()

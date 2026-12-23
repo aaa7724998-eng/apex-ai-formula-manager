@@ -281,7 +281,7 @@ data class Driver(
     val trainingFocus: TrainingFocus = TrainingFocus.BALANCED,
     val evolutionMomentum: List<Float> = List(StrategyGenome.DIMENSIONS) { 0f },
     val bestGenome: StrategyGenome = StrategyGenome.baseline(),
-    val bestReward: Double = Double.NEGATIVE_INFINITY,
+    val bestReward: Double = -1000.0,
     val careerStarts: Int = 0,
     val careerWins: Int = 0,
     val careerPodiums: Int = 0,
